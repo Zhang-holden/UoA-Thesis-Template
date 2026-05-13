@@ -23,7 +23,7 @@
 
 4. **编译**：`Ctrl+S` 保存 → 自动编译（XeLaTeX → Biber → XeLaTeX × 2）
 
-### 方式二：Overleaf（在线）
+### 方式二：Overleaf（免费版会超时导致编译失败）
 
 1. 下载本仓库 ZIP，将整个 `uoa_template/` 文件夹上传到 Overleaf
 2. **切换编译器**：左上角 Menu → Compiler → 选 **XeLaTeX**
