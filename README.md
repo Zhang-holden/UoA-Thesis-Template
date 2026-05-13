@@ -43,7 +43,7 @@ PRISM 仅支持 pdfLaTeX，不支持 `fontspec` 系统字体。需修改 `uoathe
 \RequirePackage{newtxmath}
 ```
 
-详细说明见 [`USER_GUIDE.md`](USER_GUIDE.md) §1。
+# 文档功能详细说明与使用方法见 [`USER_GUIDE.md`](USER_GUIDE.md) §1。
 
 ---
 
