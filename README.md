@@ -7,7 +7,7 @@
 基于 University of Auckland 论文格式指南的 LaTeX 模板，支持 VS Code 本地编辑和 Overleaf 在线编译。
 
 ---
-
+# [点击预览PDF编译样本](https://github.com/Zhang-holden/UoA_Thesis_Template/blob/main/Sample%20File.pdf)
 ## 🚀 快速开始
 
 ### 方式一：本地 VS Code（推荐）
