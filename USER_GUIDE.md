@@ -8,7 +8,7 @@
 
 ```
 uoa_template/
-├── main.tex                  ← 【你主要编辑的文件】元数据 + 串联所有章节
+├── main.tex                  ← 元数据 + 串联所有章节
 ├── uoathesis.cls             ← 格式类文件（字体/页边距/行距/标题等）
 ├── .latexmkrc                ← Overleaf 编译配置（上传到 Overleaf 零配置）
 ├── .vscode/
@@ -20,7 +20,7 @@ uoa_template/
 │   ├── acronyms.tex          ← 缩略语表（表格形式）
 │   ├── glossaries.tex        ← 术语表（表格形式）
 │   └── nomenclature.tex      ← 符号表（表格形式）
-├── chapters/
+├── chapters/                 ← 【主要编辑的部分】
 │   ├── 01_introduction.tex        ← 第 1 章 引言
 │   ├── 02_literature_review.tex   ← 第 2 章 文献综述
 │   ├── 03_methodology.tex         ← 第 3 章 方法
@@ -817,8 +817,8 @@ $h$  & Planck constant                         & $6.63 \times 10^{-34}$ J·s \\
 
 | 操作 | 方法 |
 |------|------|
-| 日常写作 | Ctrl+S 保存 → 自动完整编译 |
-| 手动触发 | Ctrl+Alt+B → 选 "xelatex → biber → xelatex × 2" |
+| 日常写作 | Ctrl+S 保存 |
+| 手动触发 | Ctrl+Alt+B |
 | 仅看排版（不更新引用） | Ctrl+Alt+B → 选 "xelatex × 2" |
 | 查看 PDF | Ctrl+Alt+V |
 | PDF 反向定位源码 | Ctrl+Click PDF 上的文字 |
@@ -892,15 +892,6 @@ xelatex -shell-escape main.tex
 ---
 
 ## 18. 写作工作流建议
-
-`
-填元数据 → 写大纲骨架 → 编译看版式 → 逐步填内容
-    ↓           ↓              ↓              ↓
-main.tex   各章写          Ctrl+S         一节一节写
-第12-22行  `\\chapter{}`      看PDF         加引用/图表
-           `\\section{}`
-`
-
 1. **填元数据** → 改 main.tex 第 12–22 行
 2. **写大纲** → 在每个 chapters/*.tex 写 \chapter{} + \section{} 骨架
 3. **编译看版式** → Ctrl+S 保存即自动编译
