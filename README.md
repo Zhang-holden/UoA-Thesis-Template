@@ -30,7 +30,6 @@
 3. `.latexmkrc` 已配置好，点击 **Recompile** 即可
 
 ### 方式三：PRISM / 纯 pdfLaTeX
-
 PRISM 仅支持 pdfLaTeX，不支持 `fontspec` 系统字体。需修改 `uoathesis.cls`：
 
 ```latex
