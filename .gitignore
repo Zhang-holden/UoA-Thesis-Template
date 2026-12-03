@@ -50,3 +50,6 @@ Thumbs.db
 *.bak
 *.swp
 *~
+
+# local backups
+*.bak-*
