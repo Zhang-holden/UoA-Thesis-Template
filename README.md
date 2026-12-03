@@ -15,34 +15,21 @@
 1. **安装 TeX 发行版**：
    - Windows：[MiKTeX](https://miktex.org/) 或 [TeX Live](https://tug.org/texlive/)
    - macOS：`brew install --cask mactex`
-   - Linux：`sudo apt install texlive-xetex texlive-latex-extra biber`
+   - Linux：`sudo apt install texlive-xetex texlive-latex-extra texlive-science texlive-bibtex-extra texlive-fonts-extra biber latexmk`
 
 2. **安装 VS Code 扩展**：[LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)
 
-3. **打开项目**：用 VS Code 打开 `uoa_template/` 文件夹
+3. **打开项目**：用 VS Code 打开本仓库根目录（包含 `main.tex` 的文件夹）
 
 4. **编译**：`Ctrl+S` 保存 → 自动编译（XeLaTeX → Biber → XeLaTeX × 2）
 
-### 方式二：Overleaf（免费版会超时导致编译失败）
+> 本模板必须使用 **XeLaTeX** 编译（`uoathesis.cls` 依赖 `fontspec`）。pdfLaTeX 不受支持。
 
-1. 下载本仓库 ZIP，将整个 `uoa_template/` 文件夹上传到 Overleaf
+### 方式二：Overleaf（免费版编译大论文可能超时）
+
+1. 下载本仓库 ZIP，将整个仓库根目录（包含 `main.tex`）上传到 Overleaf
 2. **切换编译器**：左上角 Menu → Compiler → 选 **XeLaTeX**
 3. `.latexmkrc` 已配置好，点击 **Recompile** 即可
-
-### 方式三：PRISM / 纯 pdfLaTeX
-PRISM 仅支持 pdfLaTeX，不支持 `fontspec` 系统字体。需修改 `uoathesis.cls`：
-
-```latex
-% 注释掉 XeLaTeX 专用包
-% \RequirePackage{fontspec}
-% \setmainfont{Times New Roman}
-
-% 替换为 pdfLaTeX 兼容字体
-\RequirePackage{newtxtext}
-\RequirePackage{newtxmath}
-```
-
-# 文档功能详细说明与使用方法见 [`USER_GUIDE.md`](USER_GUIDE.md) §1。
 
 ---
 
@@ -51,16 +38,17 @@ PRISM 仅支持 pdfLaTeX，不支持 `fontspec` 系统字体。需修改 `uoathe
 | 平台 | 推荐字体 | 说明 |
 |------|---------|------|
 | Windows | **Times New Roman**（默认） | 系统自带 |
-| macOS / Linux | TeX Gyre Termes | 开源等价字体，需安装 `tex-gyre` |
+| macOS | **Times New Roman** 或 **TeX Gyre Termes** | MacTeX 已包含 TeX Gyre |
+| Linux | **TeX Gyre Termes** | 安装 `texlive-fonts-extra` |
 
-**切换字体**：编辑 `uoathesis.cls` 第 27 行，注释一行换另一行即可。
+**切换字体**：编辑 `uoathesis.cls`，找到 `\setmainfont{Times New Roman}`，注释掉；再取消下一行 `\setmainfont{TeX Gyre Termes}` 的注释。
 
 ---
 
 ## 📁 项目结构
 
 ```
-uoa_template/
+UoA_Thesis_Template/
 ├── main.tex                  ← 主文件：元数据 + 章节串联
 ├── uoathesis.cls             ← 格式类文件（字体/页边距/行距等）
 ├── .latexmkrc                ← Overleaf 编译配置
@@ -69,8 +57,12 @@ uoa_template/
 ├── appendix/                 ← 附录
 ├── bibliography/             ← .bib 参考文献数据库
 ├── figures/                  ← 图片文件夹
+├── Sample File.pdf           ← 编译样例
+├── README.md                 ← 本文件
 └── USER_GUIDE.md             ← 详细使用手册
 ```
+
+> `chapters/examples.tex` 是功能演示章节，默认参与编译；正式写作时把 `main.tex` 里的 `\include{chapters/examples}` 注释掉。
 
 ---
 
@@ -86,10 +78,10 @@ uoa_template/
 
 ```bash
 # 完整编译（XeLaTeX → Biber → XeLaTeX × 2）
-xelatex -shell-escape main.tex
+xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 biber main
-xelatex -shell-escape main.tex
-xelatex -shell-escape main.tex
+xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
+xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 ```
 
 ---

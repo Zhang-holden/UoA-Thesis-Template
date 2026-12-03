@@ -7,7 +7,7 @@
 ## 1. 文件结构速览
 
 ```
-uoa_template/
+UoA_Thesis_Template/
 ├── main.tex                  ← 元数据 + 串联所有章节
 ├── uoathesis.cls             ← 格式类文件（字体/页边距/行距/标题等）
 ├── .latexmkrc                ← Overleaf 编译配置（上传到 Overleaf 零配置）
@@ -48,40 +48,14 @@ uoa_template/
 | uoathesis.cls | ⚠️ 偶尔 — 改格式才动（字体/行距/页边距） |
 | .latexmkrc | ❌ 不需要 |
 
-> ⚠️ **PRISM / pdfLaTeX 用户注意**：PRISM（OpenAI 的云端 LaTeX 平台）仅支持
-> pdfLaTeX，无法使用 XeLaTeX 的 `fontspec` 包直接调用系统字体。
-> 编译前需修改 `uoathesis.cls` 中的字体配置。
-
-### 适配 pdfLaTeX 的改法
-
-1. 打开 `uoathesis.cls`，找到第 22–27 行：
-
-```latex
-% 注释掉 XeLaTeX 专用包
-% \RequirePackage{fontspec}
-% \setmainfont{Times New Roman}
-% \setmainfont{TeX Gyre Termes}
-
-% 替换为 pdfLaTeX 兼容的 Times 字体包
-\RequirePackage{newtxtext}
-\RequirePackage{newtxmath}
-```
-
-2. 在 PRISM 中将编译引擎设为 **pdfLaTeX**。
-
-| 平台 | 引擎 | 字体方案 |
-|------|------|---------|
-| VS Code / Overleaf | XeLaTeX | `fontspec` + `Times New Roman`（系统字体，100% 还原） |
-| PRISM / 纯 pdfLaTeX | pdfLaTeX | `newtxtext` + `newtxmath`（接近 Times，微小差异） |
-
-> `newtxtext` 是 Times New Roman 的开源替代，字符间距和连字有细微差异，
-> 但不影响论文提交。完成后记得换回 XeLaTeX 做正式终稿。
+> ⚠️ **必须使用 XeLaTeX 编译**：`uoathesis.cls` 使用 `fontspec` 调用系统字体，
+> pdfLaTeX 不支持。VS Code 和 Overleaf 都请选择 **XeLaTeX**。
 
 ---
 
 ## 2. 第一步：填写封面信息
 
-打开 main.tex，修改第 12–22 行的元数据字段：
+打开 `main.tex`，修改顶部的元数据字段（从 `\ThesisTitle` 到 `\ThesisYear`）：
 
 ```latex
 \ThesisTitle{Your Thesis Title Here}              ← 论文题目（必填）
@@ -827,15 +801,15 @@ $h$  & Planck constant                         & $6.63 \times 10^{-34}$ J·s \\
 
 ```bash
 # 完整编译（XeLaTeX → Biber → XeLaTeX × 2）
-xelatex -shell-escape main.tex
+xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 biber main
-xelatex -shell-escape main.tex
-xelatex -shell-escape main.tex
+xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
+xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 ```
 
 ### 15.3 Overleaf 编译
 
-上传整个 uoa_template/ 文件夹到 Overleaf，.latexmkrc 会自动配置编译方式，点击 **Recompile** 即可。
+上传整个仓库根目录到 Overleaf，在 **Menu → Compiler** 选择 **XeLaTeX**，`.latexmkrc` 会自动配置编译方式，点击 **Recompile** 即可。
 
 ### 15.4 编译时机速查
 
@@ -858,11 +832,11 @@ xelatex -shell-escape main.tex
 |---------|------|------|
 | 正文字号 | 第 17 行 | `[12pt]` → `[11pt]` |
 | 字体 | 第 27 行 | `Times New Roman` → `TeX Gyre Termes` |
-| 页边距 | 第 43–50 行 | 修改 `left/right/top/bottom` 值 |
-| 行距 | 第 56 行 | `\onehalfspacing` → `\doublespacing` |
+| 页边距 | 第 44–51 行 | 修改 `left/right/top/bottom` 值 |
+| 行距 | 第 57 行 | `\onehalfspacing` → `\doublespacing` |
 | 图表标题格式 | 第 74 行 | `labelfont/justification/font` 参数 |
-| 参考文献格式 | 第 105 行 | `style=apa` → `style=ieee` |
-| 封面布局 | 第 140–176 行 | `\vspace*{}` 调整间距 |
+| 参考文献格式 | 第 106 行 | `style=apa` → `style=ieee` |
+| 封面布局 | 第 141–176 行 | `\vspace*{}` 调整间距 |
 | 页码位置 | 第 190 行 | `C` → `L`（左）/ `R`（右） |
 
 ### 16.1 图表标题自定义
@@ -892,7 +866,7 @@ xelatex -shell-escape main.tex
 ---
 
 ## 18. 写作工作流建议
-1. **填元数据** → 改 main.tex 第 12–22 行
+1. **填元数据** → 改 `main.tex` 顶部的 `\ThesisTitle` 到 `\ThesisYear`
 2. **写大纲** → 在每个 chapters/*.tex 写 \chapter{} + \section{} 骨架
 3. **编译看版式** → Ctrl+S 保存即自动编译
 4. **逐步填内容** → 一次写一小节，写完保存看效果
