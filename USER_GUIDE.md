@@ -797,6 +797,10 @@ $h$  & Planck constant                         & $6.63 \times 10^{-34}$ J·s \\
 | 查看 PDF | Ctrl+Alt+V |
 | PDF 反向定位源码 | Ctrl+Click PDF 上的文字 |
 
+> ⚠️ 如果看到 `MiKTeX could not find the script engine 'perl'`，说明选到了 `latexmk` 配方。
+> 本模板不需要 `latexmk`，请选择 **`xelatex -> biber -> xelatex x2`**。
+> 清理缓存用 VS Code 命令 **LaTeX Workshop: Clean up auxiliary files**；配置为 `glob`，不会调用 `latexmk`。
+
 ### 15.2 命令行编译
 
 ```bash

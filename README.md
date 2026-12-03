@@ -19,17 +19,34 @@
 
 2. **安装 VS Code 扩展**：[LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)
 
-3. **打开项目**：用 VS Code 打开本仓库根目录（包含 `main.tex` 的文件夹）
+3. **打开项目**：用 VS Code 打开**包含 `main.tex` 和 `.vscode` 的那一层文件夹**。不要只双击 `main.tex`，也不要打开它的上一层。
 
 4. **编译**：`Ctrl+S` 保存 → 自动编译（XeLaTeX → Biber → XeLaTeX × 2）
 
 > 本模板必须使用 **XeLaTeX** 编译（`uoathesis.cls` 依赖 `fontspec`）。pdfLaTeX 不受支持。
+>
+> `latexmk` 不是必需的；MiKTeX 的 `latexmk` 还需要单独安装 Perl。本模板默认使用 `xelatex -> biber -> xelatex x2`，不需要 Perl。
 
 ### 方式二：Overleaf（免费版编译大论文可能超时）
 
 1. 下载本仓库 ZIP，将整个仓库根目录（包含 `main.tex`）上传到 Overleaf
 2. **切换编译器**：左上角 Menu → Compiler → 选 **XeLaTeX**
 3. `.latexmkrc` 已配置好，点击 **Recompile** 即可
+
+### 如果 VS Code 报 latexmk / Perl 错误
+
+如果你看到：
+
+```text
+MiKTeX could not find the script engine 'perl' which is required to execute 'latexmk'
+```
+
+说明 VS Code 选到了默认的 `latexmk` 配方。本模板不需要 `latexmk`，也不需要 Perl。
+
+1. 确认 VS Code 打开的是**包含 `main.tex` 和 `.vscode` 的那一层文件夹**。
+2. 在 LaTeX Workshop 的 TeX 面板里选择配方 **`xelatex -> biber -> xelatex x2`**。
+3. 清理缓存用命令 **LaTeX Workshop: Clean up auxiliary files**；配置已改为 `glob`，不会调用 `latexmk`。
+4. 如果仍然报错，执行 **Developer: Reload Window**。
 
 ---
 
