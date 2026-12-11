@@ -2,7 +2,7 @@
 
 > University of Auckland Sub-Doctoral Thesis — LaTeX template
 
-[中文 README](README_CN.md)
+[中文 README](README_CN.md) · [Bilingual review copy (中文对照)](README_BILINGUAL.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Compile: XeLaTeX](https://img.shields.io/badge/Compile-XeLaTeX-blue)](https://tug.org/xetex/)
@@ -86,8 +86,9 @@ UoA_Thesis_Template/
 ├── bibliography/             ← .bib bibliography database
 ├── figures/                  ← Figures
 ├── Sample File.pdf           ← Compiled sample
-├── README.md                 ← This file
+├── README.md                 ← English README (this file)
 ├── README_CN.md              ← Chinese README
+├── README_BILINGUAL.md       ← Bilingual review copy
 └── USER_GUIDE.md             ← Detailed user guide (Chinese)
 ```
 

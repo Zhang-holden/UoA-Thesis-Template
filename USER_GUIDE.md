@@ -1,6 +1,6 @@
 # UoA Thesis 模板使用手册
 
-> English README: [README.md](README.md)
+> English README: [README.md](README.md) · Bilingual review copy: [README_BILINGUAL.md](README_BILINGUAL.md)
 
 > 基于 uoathesis.cls v1.0 — University of Auckland Sub-Doctoral Thesis Template
 

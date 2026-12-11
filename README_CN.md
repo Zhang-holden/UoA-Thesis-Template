@@ -2,11 +2,13 @@
 
 > University of Auckland Sub-Doctoral Thesis — LaTeX 模板
 
-[English README](README.md)
+[English README](README.md) · [中英对照审查版](README_BILINGUAL.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 基于 University of Auckland 论文格式指南的 LaTeX 模板，支持 VS Code 本地编辑和 Overleaf 在线编译。
+
+模板源码中的中文注释已补英文对照。
 
 ---
 # [点击预览PDF编译样本](https://github.com/Zhang-holden/UoA_Thesis_Template/blob/main/Sample%20File.pdf)
@@ -78,7 +80,8 @@ UoA_Thesis_Template/
 ├── figures/                  ← 图片文件夹
 ├── Sample File.pdf           ← 编译样例
 ├── README.md                 ← 英文 README
-├── README_CN.md              ← 本文件（中文）
+├── README_CN.md              ← 中文 README（本文件）
+├── README_BILINGUAL.md       ← 中英对照审查版
 └── USER_GUIDE.md             ← 详细使用手册
 ```
 
@@ -88,7 +91,7 @@ UoA_Thesis_Template/
 
 ## 📖 详细文档
 
-参见 [`USER_GUIDE.md`](USER_GUIDE.md)，涵盖封面填写、摘要、章节编写、引用与参考文献（APA）、图片/表格/横排宽表、伪代码算法、交叉引用、数学公式、列表、防止图表漂移、编译指南、格式自定义、常见问题等 18 个章节。
+参见 [`USER_GUIDE.md`](USER_GUIDE.md)，涵盖封面填写、摘要、章节编写、引用与参考文献（APA）、图片/表格/横排宽表、伪代码算法、交叉引用、数学公式、列表、防止图表漂移、编译指南、格式自定义、常见问题等 18 个章节。README 覆盖完整编译流程；详细指南目前只有中文版。
 
 ---
 
