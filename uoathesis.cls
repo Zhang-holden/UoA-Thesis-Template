@@ -14,7 +14,7 @@
 % ============================================================
 %  1. Base Class
 % ============================================================
-\LoadClass[12pt,a4paper]{report}                              % Font size and paper size adjustable / 字体大小可调，A4 纸张
+\LoadClass[12pt,a4paper]{report}
 
 % ============================================================
 %  2. Typography — XeLaTeX + Times New Roman (per UoA guide)
@@ -50,7 +50,7 @@
 % ============================================================
 %  3. Page Geometry
 % ============================================================
-\RequirePackage[                                               % Page geometry adjustable / 页面格式可调
+\RequirePackage[
   a4paper,
   left=25mm,
   right=20mm,
@@ -65,9 +65,7 @@
 \RequirePackage{setspace}
 \onehalfspacing                                               % 1.5 line spacing / 行距 1.5 倍
 
-% Tighten float spacing (default values are: textfloatsep 20pt,
-% intextsep 12pt, floatsep 12pt — reduced for a more compact layout)
-% 收紧浮动体间距（默认值如上；这里改小以节省版面）。
+% Compact float spacing / 收紧浮动体间距
 \setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
 \setlength{\intextsep}{12pt plus 2pt minus 2pt}
 \setlength{\floatsep}{10pt plus 2pt minus 2pt}
@@ -144,8 +142,7 @@
 % ============================================================
 % 12. TITLE PAGE — UoA Guidelines / 封面
 %     Title top third | Author middle | Degree statement lower third
-%     No logo, no supervisor on title page
-%     UoA: "The title page must not include the name of the supervisor or any logo"
+%     No logo, no supervisor on title page / 封面不放校徽和导师姓名
 % ============================================================
 \makeatletter
 \renewcommand{\maketitle}{%

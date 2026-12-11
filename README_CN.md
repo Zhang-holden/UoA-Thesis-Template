@@ -2,16 +2,14 @@
 
 > University of Auckland Sub-Doctoral Thesis — LaTeX 模板
 
-[English README](README.md) · [中英对照审查版](README_BILINGUAL.md)
+[English README](README.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Compile: XeLaTeX](https://img.shields.io/badge/Compile-XeLaTeX-blue)](https://tug.org/xetex/)
 
-基于 University of Auckland 论文格式指南的 LaTeX 模板，支持 VS Code 本地编辑和 Overleaf 在线编译。
+基于 University of Auckland 论文格式指南的 LaTeX 模板，可在 VS Code 本地编辑，也可在 Overleaf 在线编译。
 
-模板源码中的中文注释已补英文对照。
-
-> **已验证环境：** Windows + MiKTeX 25.12（XeLaTeX、Biber、LaTeX Workshop）。macOS 和 Linux 步骤已按常用配置写明，但未在实机验证。
+> **已验证环境：** Windows + MiKTeX 25.12；macOS/Linux 未实测。
 
 ---
 
@@ -30,20 +28,22 @@
 
 2. **安装 VS Code 扩展**：[LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)
 
-3. **打开项目**：用 VS Code 打开**包含 `main.tex` 和 `.vscode` 的那一层文件夹**。不要只双击 `main.tex`，也不要打开它的上一层。
+3. **打开项目**：用 VS Code 打开**包含 `main.tex` 和 `.vscode` 的那一层文件夹**。
 
 4. **编译**：按 `Ctrl+S` 保存（macOS 为 `Cmd+S`）→ 自动编译（XeLaTeX → Biber → XeLaTeX × 2）
 
-> 本模板必须使用 **XeLaTeX** 编译（`uoathesis.cls` 依赖 `fontspec`）。pdfLaTeX 不受支持。
+> **必须使用 XeLaTeX**（`uoathesis.cls` 依赖 `fontspec`）；pdfLaTeX 不支持。
 >
-> **本地编译不需要 `latexmk`，也不需要 Perl。** Overleaf 在服务器端用 `latexmk` 驱动，`.latexmkrc` 只给 Overleaf 用；本地使用 `xelatex -> biber -> xelatex x2`。
-> 示例章节使用 `mwe` 宏包提供的 `example-image-a/b`。MiKTeX 第一次编译时请允许自动安装宏包。
+> 本地使用 `xelatex -> biber -> xelatex x2`；不需要 `latexmk` 或 Perl。Overleaf 在服务器端使用 `latexmk`。
+> 示例图使用 TeX 发行版自带的 `example-image-a/b`（由 `mwe` 宏包提供）。MiKTeX 第一次编译时请允许自动安装宏包。
 
-### 方式二：Overleaf（免费版编译大论文可能超时）
+### 方式二：Overleaf
+
+免费版 Overleaf 编译大论文可能超时。
 
 1. 下载本仓库 ZIP，将整个仓库根目录（包含 `main.tex`）上传到 Overleaf
 2. **切换编译器**：左上角 Menu → Compiler → 选 **XeLaTeX**
-3. `.latexmkrc` 已配置好，点击 **Recompile** 即可
+3. `.latexmkrc` 为 latexmk 设了 XeLaTeX，但 Overleaf 的编译器菜单优先级更高。请选择 **XeLaTeX**，再点 **Recompile**。
 
 ### 如果 VS Code 报 latexmk / Perl 错误
 
@@ -53,11 +53,11 @@
 MiKTeX could not find the script engine 'perl' which is required to execute 'latexmk'
 ```
 
-说明 VS Code 选到了默认的 `latexmk` 配方。本模板不需要 `latexmk`，也不需要 Perl。
+说明 LaTeX Workshop 没读到项目里的 `.vscode/settings.json`：通常是打开层级不对，或用户级设置覆盖了配方。
 
 1. 确认 VS Code 打开的是**包含 `main.tex` 和 `.vscode` 的那一层文件夹**。
 2. 在 LaTeX Workshop 的 TeX 面板里选择配方 **`xelatex -> biber -> xelatex x2`**。
-3. 清理缓存用命令 **LaTeX Workshop: Clean up auxiliary files**；配置已改为 `glob`，不会调用 `latexmk`。
+3. 清理缓存用命令 **LaTeX Workshop: Clean up auxiliary files**。
 4. 如果仍然报错，执行 **Developer: Reload Window**。
 
 ---
@@ -90,7 +90,6 @@ UoA_Thesis_Template/
 ├── Sample File.pdf           ← 编译样例
 ├── README.md                 ← 英文 README
 ├── README_CN.md              ← 中文 README（本文件）
-├── README_BILINGUAL.md       ← 中英对照审查版
 ├── USER_GUIDE.md             ← 英文使用手册
 └── USER_GUIDE_CN.md          ← 中文使用手册
 ```
@@ -101,7 +100,7 @@ UoA_Thesis_Template/
 
 ## 📖 详细文档
 
-参见 [`USER_GUIDE_CN.md`](USER_GUIDE_CN.md)（中文）或 [`USER_GUIDE.md`](USER_GUIDE.md)（英文），涵盖封面填写、摘要、章节编写、引用与参考文献（APA）、图片/表格/横排宽表、伪代码算法、交叉引用、数学公式、列表、防止图表漂移、编译指南、格式自定义、常见问题等 18 个章节。README 覆盖完整编译流程；详细指南提供中英两个版本。
+参见 [`USER_GUIDE_CN.md`](USER_GUIDE_CN.md)（中文）或 [`USER_GUIDE.md`](USER_GUIDE.md)（英文）的 18 节手册，涵盖封面、摘要、章节、引用、图表、算法、公式、编译与排错。
 
 ---
 

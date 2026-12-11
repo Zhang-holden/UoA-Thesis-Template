@@ -2,7 +2,9 @@
 
 [English](README.md)
 
-把图片文件放在这里（PNG、JPG、PDF）。矢量图请导出为 PDF。
+放图片文件（PNG/JPG/PDF）；矢量图请导出 PDF。
+
+`UoA_logo.png` 只在示例章节中使用；封面不放校徽。
 
 在 `main.tex` 或章节文件里，用相对于项目根目录的路径插入：
 

@@ -20,7 +20,6 @@
 *.out
 *.run.xml
 *.synctex*
-*.synctex(busy)
 *.toc
 *.acn
 *.acr
@@ -43,7 +42,7 @@ par-*/
 # Only ignore generated main.pdf; figures may also be PDF, so do not ignore *.pdf globally.
 # 只忽略生成的 main.pdf；图片可能是 PDF，不能全局忽略 *.pdf。
 # ──────────────────────────────────────────
-main.pdf
+/main.pdf
 
 # ──────────────────────────────────────────
 # OS metadata / 操作系统杂项

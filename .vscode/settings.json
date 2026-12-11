@@ -63,6 +63,7 @@
     "%DOCFILE%.xdv",
     "%DOCFILE%.synctex.gz",
     "%DOCFILE%.synctex(busy)",
-    "**/*.aux"
+    "**/*.aux",
+    "%DOCFILE%.synctex.gz(busy)"
   ]
 }

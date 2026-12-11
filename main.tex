@@ -3,17 +3,7 @@
 % https://www.auckland.ac.nz/en/students/academic-information/postgraduate-students/postgraduate/postgraduate-policies-guidelines-and-forms/presentation-submission-research-sub-doctoral.html
 % Author: Haochen Zhang
 % Compile with: XeLaTeX
-% Version: 1.0.5 (2026/12/03)
-% ── Font notes / 字体说明 ─────────────────────────────
-% The template uses Times New Roman if available; otherwise TeX Gyre Termes.
-% 默认优先使用 Times New Roman；如果系统没有，则自动使用 TeX Gyre Termes。
-% If both fonts are missing, install TeX Gyre Termes:
-% 如果两个字体都找不到，安装 TeX Gyre Termes：
-%   Linux: sudo apt install texlive-fonts-extra
-%   macOS: brew install --cask mactex (includes TeX Gyre)
-%   Linux: run the apt command above; macOS: install full MacTeX. / Linux：执行上面的 apt 命令；macOS：安装完整 MacTeX。
-% To force a font, edit \setmainfont in uoathesis.cls.
-% 如需强制指定字体，编辑 uoathesis.cls 里的 \setmainfont。
+% Version: 1.0.6 (2026/12/03)
 \documentclass{uoathesis}
 
 % ============================================
@@ -26,13 +16,21 @@
 \ThesisSubject{XXX}
 \ThesisUniversity{The University of Auckland}
 \ThesisYear{[year of completion]}
-%\ThesisSupervisor{Your Supervisor Name}     % Not on the title page; may be used in acknowledgements / 不用于封面，但可放致谢中
+%\ThesisSupervisor{Your Supervisor Name}     % Stored only; cite manually in acknowledgements / 仅存储，不会自动出现在封面或致谢
+
+\hypersetup{
+  pdftitle  = {\uoathesistitle},
+  pdfauthor = {\uoathesisauthor},
+  pdfsubject = {\uoathesisdegree}
+}
 
 \addbibresource{bibliography/refs.bib}
 
 \begin{document}
 
+  \hypersetup{pageanchor=false}
   \maketitle
+  \hypersetup{pageanchor=true}
 
   % ========================================
   %  FRONT MATTER  (Roman numerals)

@@ -2,9 +2,9 @@
 
 > English user guide: [USER_GUIDE.md](USER_GUIDE.md)
 >
-> English README: [README.md](README.md) · 中英对照 README：[README_BILINGUAL.md](README_BILINGUAL.md)
+> English README: [README.md](README.md) · 中文 README：[README_CN.md](README_CN.md)
 
-> 基于 uoathesis.cls v1.0（2026/05/13）· main.tex v1.0.5
+> 基于 uoathesis.cls v1.0（2026/05/13）· main.tex v1.0.6
 
 ---
 
@@ -63,7 +63,7 @@ UoA_Thesis_Template/
 
 ```latex
 \ThesisTitle{Your Thesis Title Here}              ← 论文题目（必填）
-\ThesisSubtitle{Optional Subtitle}                ← 副标题（不需要可删除整行）
+\ThesisSubtitle{Optional Subtitle}                ← 副标题（可选；留空即可）
 \ThesisAuthor{Your Full Name}                     ← 姓名（必填）
 \ThesisDegree{Master of Science}                  ← 学位名称（必填）
 \ThesisSubject{Computer Science}                  ← 专业方向（必填）
@@ -74,7 +74,7 @@ UoA_Thesis_Template/
 **封面自动生成的内容**：
 > 论文题目 → 作者姓名 → 学位声明（"A thesis submitted in partial fulfilment..."）→ 年份
 
-按照 UoA 规定，封面**不含**导师姓名和校徽。
+封面只显示题目、作者、学位声明和年份（不含导师姓名和校徽）。
 
 ---
 
@@ -104,7 +104,7 @@ The key contributions of this work are:
 |---------|------|
 | 字数限制 | UoA 要求 ≤ 350 词 |
 | \chapter*{} | 带 * 表示不编号（摘要不需要 "Chapter 1"） |
-| \addcontentsline | 把摘要加入目录，**不要删除这行** |
+| \addcontentsline | 把摘要加入目录；这行必须保留 |
 | Keywords | 用 \textbf{} 加粗标签，逗号分隔关键词 |
 
 ---
@@ -123,7 +123,7 @@ The key contributions of this work are:
 \label{sec:background}
 
 Your text here. Climate change has become one of the most pressing
-issues of our time \parencite{ipcc2023}.
+issues of our time \parencite{example2024}.
 
 \subsection{Historical Context}
 \label{subsec:history}
@@ -148,7 +148,7 @@ This thesis aims to:
 | \chapter{} | 章 | Chapter 1, Chapter 2... |
 | \section{} | 节 | 1.1, 1.2, 2.1... |
 | \subsection{} | 子节 | 1.1.1, 1.1.2... |
-| \subsubsection{} | 子子节 | 1.1.1.1...（不编号、加粗） |
+| \subsubsection{} | 子子节 | 不编号、加粗（如需编号，加 \setcounter{secnumdepth}{3}） |
 
 ### 4.3 添加新章节
 
@@ -254,10 +254,10 @@ Several approaches have been proposed \parencite{he2016deep,vaswani2017attention
 引用了新文献后保存即自动编译（Ctrl+S），或手动：
 
 ```text
-Ctrl+Alt+B → 选 "xelatex -> biber -> xelatex x2"
+Ctrl+Alt+B 使用当前配方；要切换配方，用命令面板 → LaTeX Workshop: Build with recipe。
 ```
 
-> ⚠️ 编译链必须含 Biber，否则引用显示 (???)。保存触发的是完整链，不用担心。
+> ⚠️ 编译链必须含 Biber，否则引用显示 (???)。Ctrl+S 会跑完整链。
 
 ---
 
@@ -307,7 +307,7 @@ Ctrl+Alt+B → 选 "xelatex -> biber -> xelatex x2"
 \end{figure}
 ```
 
-**效果**：两张图并排 (a) Before treatment (b) After treatment，共用图号 Figure 2。
+**效果**：两张图并排 (a) Before treatment (b) After treatment，共用一个图号（例如 Figure 7.2）。
 
 ### 6.4 浮动体位置控制
 
@@ -325,19 +325,15 @@ Ctrl+Alt+B → 选 "xelatex -> biber -> xelatex x2"
 
 #### 防止图表漂移过远
 
-图表有时会"漂移"到远离引用它的段落，这是 LaTeX 浮动算法的副作用。三种解决方法：
+图表偏离引用位置时，可以用下面三种方法：
 
 | 方法 | 用法 | 适用场景 |
 |------|------|---------|
 | 加 `!` | `\begin{figure}[htbp!]` | 大多数情况，允许 LaTeX 微调但强力约束 |
 | `\FloatBarrier` | 在段落间插一行 `\FloatBarrier` | 强制该位置之前的所有浮动体立即输出，不跨节 |
-| `[H]` | `\begin{figure}[H]` | 绝对固定，图/表**精确放在代码所在位置**（不推荐全书使用） |
+| `[H]` | `\begin{figure}[H]` | 精确固定；可能留下大片空白，慎用 |
 
-**推荐策略**：
-
-1. 先用 `[htbp!]`（加 `!`），多数情况就能固定住
-2. 如果图表仍然漂到了下一节，在节标题 `\section{}` 前加 `\FloatBarrier`
-3. `[H]` 作为最后武器——但会让 LaTeX 无法自动排版，可能造成大面积空白
+先用 `[htbp!]`；需要时在节标题前加 `\FloatBarrier`；只有必须精确固定时才用 `[H]`。
 
 ```latex
 % 示例：用 \FloatBarrier 锁定本章所有图表
@@ -481,7 +477,7 @@ outperforms all other algorithms.
 \end{landscape}
 ```
 
-只对确实很宽的表格使用；普通表格仍放在竖版页面。
+
 
 ---
 
@@ -515,7 +511,7 @@ outperforms all other algorithms.
 
 | 命令 | 含义 |
 |------|------|
-| \; | 行结束（每条语句末尾必须加） |
+| \; | 结束块内的一行 |
 | \For{条件}{块} | for 循环 |
 | \While{条件}{块} | while 循环 |
 | \If{条件}{块} | if 条件 |
@@ -546,11 +542,11 @@ outperforms all other algorithms.
 ```latex
 Chapter~\ref{chap:introduction}       → Chapter 1
 Section~\ref{sec:background}          → Section 1.1
-Figure~\ref{fig:setup}                → Figure 1
-Table~\ref{tab:performance}           → Table 1
-Equation~\ref{eq:einstein}            → Equation 1.1
+Figure~\ref{fig:setup}                → Figure 7.1
+Table~\ref{tab:performance}           → Table 7.1
+Equation~\ref{eq:einstein}            → Equation 7.1
 Algorithm~\ref{alg:gd}                → Algorithm 1
-Page~\pageref{chap:introduction}      → Page 2
+Page~\pageref{chap:introduction}      → Page 1
 ```
 
 **同时引用多个**：
@@ -685,7 +681,7 @@ the rest mass and $c$ is the speed of light in vacuum.
 | \alpha \beta \gamma | α β γ | \theta \lambda \mu | θ λ μ |
 | \sum_{i=1}^{n} | Σⁿᵢ₌₁ | \prod_{i=1}^{n} | Πⁿᵢ₌₁ |
 | \int_{0}^{\infty} | ∫₀∞ | \oint | ∮ |
-| \frac{a}{b} | a/b | \sqrt{x} \sqrt[n]{x} | √x ∛x |
+| \frac{a}{b} | a/b | \sqrt{x} \sqrt[n]{x} | √x、ⁿ√x |
 | \partial | ∂ | \nabla | ∇ |
 | \times \cdot \circ | × · ∘ | \pm \mp | ± ∓ |
 | \leq \geq \ll \gg | ≤ ≥ ≪ ≫ | \neq \approx \equiv | ≠ ≈ ≡ |
@@ -725,13 +721,13 @@ This claim is supported by multiple independent studies\footnote{See
   underlying methodology.}.
 ```
 
-**效果**：页底出现上标编号 + 脚注文字。模板已配置为每页独立编号（1, 2, 3...），避免跨页累积到几十号。
+**效果**：正文出现上标，脚注在同页页底；每页重新编号（1, 2, 3…）。
 
 ---
 
 ## 14. 缩略语、术语表、符号表
 
-三张表均改用普通 LaTeX 表格，编辑对应的 `.tex` 文件即可，编译零额外步骤。
+三张表都是普通 LaTeX 表格，直接编辑对应的 `.tex` 文件。
 
 ### 14.1 缩略语（Acronyms）
 
@@ -819,19 +815,19 @@ $h$  & Planck constant                         & $6.63 \times 10^{-34}$ J·s \\
 
 ### 15.1 自动编译（推荐）
 
-编译链：**XeLaTeX → Biber → XeLaTeX × 2**（共 4 步）。
+编译链：**XeLaTeX → Biber → XeLaTeX × 2**。
 
 | 操作 | 方法 |
 |------|------|
 | 日常写作 | Ctrl+S 保存 |
 | 手动触发 | Ctrl+Alt+B |
-| 仅看排版（不更新引用） | Ctrl+Alt+B → 选 "xelatex x2" |
+| 仅看排版（不更新引用） | 在 TeX 面板选 "xelatex x2"，再按 Ctrl+Alt+B |
 | 查看 PDF | Ctrl+Alt+V |
 | PDF 反向定位源码 | Ctrl+Click PDF 上的文字 |
 
-> ⚠️ 如果看到 `MiKTeX could not find the script engine 'perl'`，说明选到了 `latexmk` 配方。
-> 本地编译不需要 `latexmk`，也不需要 Perl；Overleaf 在服务器端处理 `latexmk`。请选择 **`xelatex -> biber -> xelatex x2`**。
-> 清理缓存用 VS Code 命令 **LaTeX Workshop: Clean up auxiliary files**；配置为 `glob`，不会调用 `latexmk`。
+> ⚠️ 如果看到 `MiKTeX could not find the script engine 'perl'`，说明 LaTeX Workshop 没读到项目里的 `.vscode/settings.json`。确认打开的文件夹，再选择 **`xelatex -> biber -> xelatex x2`**。
+> 本地不需要 `latexmk` 或 Perl；Overleaf 在服务器端运行 `latexmk`。
+> 清理缓存用 VS Code 命令 **LaTeX Workshop: Clean up auxiliary files**。
 
 ### 15.2 命令行编译
 
@@ -845,24 +841,17 @@ xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 
 ### 15.3 Overleaf 编译
 
-上传整个仓库根目录到 Overleaf，在 **Menu → Compiler** 选择 **XeLaTeX**，`.latexmkrc` 会自动配置编译方式，点击 **Recompile** 即可。Overleaf 在服务器端运行 `latexmk`，本地不需要 Perl。
+上传整个仓库根目录到 Overleaf，在 **Menu → Compiler** 选择 **XeLaTeX**，点击 **Recompile**。`.latexmkrc` 为 latexmk 设了 XeLaTeX，但 Overleaf 的编译器菜单优先级更高。
 
 ### 15.4 编译时机速查
 
-| 做了什么 | 需要跑 |
-|---------|--------|
-| 改正文文字 | Ctrl+S（自动） |
-| 加/改 \parencite{} 引用 | Ctrl+S（含 Biber） |
-| 加了新的 \label{} 交叉引用 | Ctrl+S（含 2 遍 XeLaTeX） |
-| 改 `refs.bib` | Ctrl+S（含 Biber） |
-| 加新图/新表 | Ctrl+S（自动） |
-| 改 uoathesis.cls 格式 | Ctrl+S（全部重编） |
+任何改动按 Ctrl+S 即可；只有改 `uoathesis.cls` 后才需要完整重编。
 
 ---
 
 ## 16. 格式自定义
 
-所有格式定义在 `uoathesis.cls` 中：
+大部分格式定义在 `uoathesis.cls` 中；构建配置在 `.vscode` 和 `.latexmkrc`。
 
 | 想改什么 | 位置 | 改法 |
 |---------|------|------|
@@ -873,7 +862,7 @@ xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 | 图表标题格式 | 搜索 `{caption}` | `labelfont/justification/font` 参数 |
 | 参考文献格式 | 搜索 `style=apa` | `style=apa` → `style=ieee` |
 | 封面布局 | 搜索 `\renewcommand{\maketitle}` | `\vspace*{}` 调整间距 |
-| 页码位置 | 搜索 `\fancyfoot[C]` | `C` → `L`（左）/ `R`（右） |
+| 页码位置 | 搜索 `\fancyfoot[C]`（两处） | `C` → `L`（左）/ `R`（右） |
 
 ### 16.1 图表标题自定义
 
@@ -896,18 +885,13 @@ xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 | Illegal unit of measure | \\ 后紧跟 [ 被误解 | \\ 和 [ 间加 {} |
 | 参考文献列表为空 | 正文无 \parencite{} 或 Biber 没跑 | 加引用 + Ctrl+S |
 | 章节在目录中缺失 | .tex 文件不以 \chapter{} 开头 | 检查文件首行 |
-| 编译报 font not found（Mac/Linux） | Times New Roman 和 TeX Gyre Termes 都不存在 | 模板会自动回退到 TeX Gyre Termes；如果回退也失败，安装 `texlive-fonts-extra`（Linux）或 MacTeX |
-| 算法环境报 undefined | 旧版编译 | Ctrl+S 重新编译 |
+| 编译报 font not found（Mac/Linux） | 两个字体都没有安装 | 安装 TeX Gyre Termes（Linux 用 `texlive-fonts-extra`，macOS 用 MacTeX），或把 \setmainfont 改成已安装的字体 |
 
 ---
 
 ## 18. 写作工作流建议
 
-1. **填元数据** → 改 `main.tex` 顶部的 `\ThesisTitle` 到 `\ThesisYear`
-2. **写大纲** → 在每个 chapters/*.tex 写 \chapter{} + \section{} 骨架
-3. **编译看版式** → Ctrl+S 保存即自动编译
-4. **逐步填内容** → 一次写一小节，写完保存看效果
-5. **加引用** → Google Scholar 复制 BibTeX → 粘贴到 `refs.bib` → 正文 `\parencite{}`
-6. **加图表** → 图片放 `figures/`，用 `\includegraphics`；表格用三线表模板
-7. **加术语** → 有缩略语/术语/符号时编辑对应的 frontmatter 表格
-8. **最终检查** → Ctrl+S 确认编译无报错，检查 PDF 排版
+1. 填写 `main.tex` 顶部的元数据。
+2. 在 `chapters/*.tex` 写章节和小节骨架。
+3. 每次写一小节，按 Ctrl+S 编译。
+4. 加引用、图表和术语，最后检查 PDF。

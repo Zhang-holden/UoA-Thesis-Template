@@ -2,7 +2,9 @@
 
 [中文版](README_CN.md)
 
-Put figure files here (PNG, JPG, or PDF). Export vector figures as PDF.
+Put figure files here (PNG/JPG/PDF); export vector figures as PDF.
+
+`UoA_logo.png` is used only by the demo chapter; the title page has no logo.
 
 In `main.tex` or a chapter file, include them with a path relative to the project root:
 

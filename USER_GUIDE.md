@@ -2,9 +2,9 @@
 
 > English user guide. Chinese version: [USER_GUIDE_CN.md](USER_GUIDE_CN.md)
 >
-> English README: [README.md](README.md) · Bilingual README: [README_BILINGUAL.md](README_BILINGUAL.md)
+> English README: [README.md](README.md)
 
-> Based on uoathesis.cls v1.0 (2026/05/13) · main.tex v1.0.5
+> Based on uoathesis.cls v1.0 (2026/05/13) · main.tex v1.0.6
 
 ---
 
@@ -63,7 +63,7 @@ Open `main.tex` and edit the metadata fields at the top (from `\ThesisTitle` to 
 
 ```latex
 \ThesisTitle{Your Thesis Title Here}              ← Thesis title (required)
-\ThesisSubtitle{Optional Subtitle}                ← Subtitle (delete this line if not needed)
+\ThesisSubtitle{Optional Subtitle}                ← Subtitle (leave empty to omit)
 \ThesisAuthor{Your Full Name}                     ← Author name (required)
 \ThesisDegree{Master of Science}                  ← Degree name (required)
 \ThesisSubject{Computer Science}                  ← Subject area (required)
@@ -74,7 +74,7 @@ Open `main.tex` and edit the metadata fields at the top (from `\ThesisTitle` to 
 **What the title page generates automatically**:
 > Thesis title → author name → degree statement ("A thesis submitted in partial fulfilment...") → year
 
-According to UoA rules, the title page **does not** include the supervisor's name or the university logo.
+The title page shows title, author, degree statement and year only (no supervisor, no logo).
 
 ---
 
@@ -104,7 +104,7 @@ The key contributions of this work are:
 |------|-------------|
 | Word limit | UoA requires ≤ 350 words |
 | \chapter*{} | The asterisk means unnumbered (the abstract does not need "Chapter 1") |
-| \addcontentsline | Adds the abstract to the table of contents; **do not delete this line** |
+| \addcontentsline | Adds the abstract to the table of contents; required for the ToC entry |
 | Keywords | Use \textbf{} for the label and separate keywords with commas |
 
 ---
@@ -123,7 +123,7 @@ Each chapter is a separate `.tex` file. Use this template:
 \label{sec:background}
 
 Your text here. Climate change has become one of the most pressing
-issues of our time \parencite{ipcc2023}.
+issues of our time \parencite{example2024}.
 
 \subsection{Historical Context}
 \label{subsec:history}
@@ -148,7 +148,7 @@ This thesis aims to:
 | \chapter{} | Chapter | Chapter 1, Chapter 2... |
 | \section{} | Section | 1.1, 1.2, 2.1... |
 | \subsection{} | Subsection | 1.1.1, 1.1.2... |
-| \subsubsection{} | Sub-subsection | 1.1.1.1... (unnumbered, bold) |
+| \subsubsection{} | Sub-subsection | Unnumbered, bold (add \setcounter{secnumdepth}{3} to number) |
 
 ### 4.3 Add a New Chapter
 
@@ -254,10 +254,10 @@ Several approaches have been proposed \parencite{he2016deep,vaswani2017attention
 After adding a new citation, save the file (Ctrl+S) to build automatically, or trigger the build manually:
 
 ```text
-Ctrl+Alt+B → select "xelatex -> biber -> xelatex x2"
+Ctrl+Alt+B builds with the current recipe. To switch, use Command Palette → LaTeX Workshop: Build with recipe.
 ```
 
-> ⚠️ The build chain must include Biber; otherwise citations appear as (???). Saving triggers the full chain, so you do not need to run Biber separately.
+> ⚠️ The build chain must include Biber; otherwise citations appear as (???). Ctrl+S runs the full chain.
 
 ---
 
@@ -307,7 +307,7 @@ Ctrl+Alt+B → select "xelatex -> biber -> xelatex x2"
 \end{figure}
 ```
 
-**Result**: two figures side by side, (a) Before treatment and (b) After treatment, sharing one figure number (Figure 2).
+**Result**: two figures side by side, (a) Before treatment and (b) After treatment, sharing one number (e.g. Figure 7.2).
 
 ### 6.4 Float Placement
 
@@ -325,19 +325,15 @@ Add `!` to force the position more strongly: `[htbp!]`.
 
 #### Prevent Floats from Drifting Too Far
 
-Figures and tables sometimes drift away from the paragraph that references them. This is a side effect of LaTeX's float algorithm. There are three fixes:
+If a float drifts away from its reference, use one of these:
 
 | Method | Usage | When to use |
 |--------|-------|-------------|
 | Add `!` | `\begin{figure}[htbp!]` | Most cases; lets LaTeX adjust but constrains it more strongly |
 | `\FloatBarrier` | Insert `\FloatBarrier` between paragraphs | Forces all floats before that point to be output; prevents crossing a section |
-| `[H]` | `\begin{figure}[H]` | Absolutely fixed; places the figure/table **exactly where the code is** (not recommended for the whole thesis) |
+| `[H]` | `\begin{figure}[H]` | Exact placement; use sparingly because it can leave large blank areas |
 
-**Recommended strategy**:
-
-1. Start with `[htbp!]` (with `!`); this fixes most cases.
-2. If a figure still drifts into the next section, add `\FloatBarrier` before the `\section{}` heading.
-3. Use `[H]` as a last resort — it prevents LaTeX from laying out the page automatically and may create large blank areas.
+Start with `[htbp!]`; add `\FloatBarrier` before a section if needed; use `[H]` only when exact placement is essential.
 
 ```latex
 % Example: use \FloatBarrier to keep all figures in this chapter
@@ -481,8 +477,6 @@ If a table is too wide for a portrait page, place it in a `landscape` environmen
 \end{landscape}
 ```
 
-Use this only for genuinely wide tables; small tables should remain on portrait pages.
-
 ---
 
 ## 8. Pseudocode / Algorithm Blocks
@@ -515,7 +509,7 @@ The template includes the `algorithm2e` package for standard pseudocode.
 
 | Command | Meaning |
 |---------|---------|
-| \; | End of line (required at the end of each statement) |
+| \; | Ends a line inside a block |
 | \For{condition}{block} | for loop |
 | \While{condition}{block} | while loop |
 | \If{condition}{block} | if statement |
@@ -546,11 +540,11 @@ The template includes the `algorithm2e` package for standard pseudocode.
 ```latex
 Chapter~\ref{chap:introduction}       → Chapter 1
 Section~\ref{sec:background}          → Section 1.1
-Figure~\ref{fig:setup}                → Figure 1
-Table~\ref{tab:performance}           → Table 1
-Equation~\ref{eq:einstein}            → Equation 1.1
+Figure~\ref{fig:setup}                → Figure 7.1
+Table~\ref{tab:performance}           → Table 7.1
+Equation~\ref{eq:einstein}            → Equation 7.1
 Algorithm~\ref{alg:gd}                → Algorithm 1
-Page~\pageref{chap:introduction}      → Page 2
+Page~\pageref{chap:introduction}      → Page 1
 ```
 
 **Reference multiple items**:
@@ -685,7 +679,7 @@ Reference: Equation~\ref{eq:mse} → Equation 1.1
 | \alpha \beta \gamma | α β γ | \theta \lambda \mu | θ λ μ |
 | \sum_{i=1}^{n} | Σⁿᵢ₌₁ | \prod_{i=1}^{n} | Πⁿᵢ₌₁ |
 | \int_{0}^{\infty} | ∫₀∞ | \oint | ∮ |
-| \frac{a}{b} | a/b | \sqrt{x} \sqrt[n]{x} | √x ∛x |
+| \frac{a}{b} | a/b | \sqrt{x} \sqrt[n]{x} | √x, ⁿ√x |
 | \partial | ∂ | \nabla | ∇ |
 | \times \cdot \circ | × · ∘ | \pm \mp | ± ∓ |
 | \leq \geq \ll \gg | ≤ ≥ ≪ ≫ | \neq \approx \equiv | ≠ ≈ ≡ |
@@ -725,13 +719,13 @@ This claim is supported by multiple independent studies\footnote{See
   underlying methodology.}.
 ```
 
-**Result**: a superscript number at the bottom of the page plus the footnote text. The template numbers footnotes per page (1, 2, 3...) so they do not accumulate across pages.
+**Result**: a superscript marker in the text and the note at the foot of the same page. Numbering restarts on every page.
 
 ---
 
 ## 14. Acronyms, Glossary, and Nomenclature
 
-All three are ordinary LaTeX tables. Edit the corresponding `.tex` file; no extra compilation step is required.
+Three plain LaTeX tables; edit the matching `.tex` file.
 
 ### 14.1 Acronyms
 
@@ -819,19 +813,19 @@ $h$  & Planck constant                         & $6.63 \times 10^{-34}$ J·s \\
 
 ### 15.1 Automatic Compilation (Recommended)
 
-Build chain: **XeLaTeX → Biber → XeLaTeX × 2** (four steps).
+Build chain: **XeLaTeX → Biber → XeLaTeX × 2**.
 
 | Action | Method |
 |--------|--------|
 | Everyday writing | Ctrl+S |
 | Manual build | Ctrl+Alt+B |
-| Layout preview only (no citation update) | Ctrl+Alt+B → select "xelatex x2" |
+| Layout preview only (no citation update) | Select "xelatex x2" in the TeX panel, then press Ctrl+Alt+B |
 | View PDF | Ctrl+Alt+V |
 | Jump from PDF to source | Ctrl+Click the text in the PDF |
 
-> ⚠️ If you see `MiKTeX could not find the script engine 'perl'`, VS Code has selected the `latexmk` recipe.
-> Local compilation does not need `latexmk` or Perl; Overleaf handles `latexmk` on its servers. Select **`xelatex -> biber -> xelatex x2`**.
-> To clean auxiliary files, run **LaTeX Workshop: Clean up auxiliary files**. The configuration uses `glob` and does not call `latexmk`.
+> ⚠️ If you see `MiKTeX could not find the script engine 'perl'`, LaTeX Workshop is not reading this repository's `.vscode/settings.json`. Check the open folder, then select **`xelatex -> biber -> xelatex x2`**.
+> Local builds do not need `latexmk` or Perl; Overleaf runs `latexmk` server-side.
+> To clean auxiliary files, run **LaTeX Workshop: Clean up auxiliary files**.
 
 ### 15.2 Command-Line Compilation
 
@@ -845,24 +839,17 @@ xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 
 ### 15.3 Overleaf Compilation
 
-Upload the entire repository root to Overleaf, select **XeLaTeX** under **Menu → Compiler**, and click **Recompile**. `.latexmkrc` configures the build automatically; Overleaf runs `latexmk` on its servers, so no local Perl is needed.
+Upload the entire repository root to Overleaf, select **XeLaTeX** under **Menu → Compiler**, and click **Recompile**. `.latexmkrc` sets XeLaTeX for latexmk, but Overleaf's compiler menu overrides it.
 
 ### 15.4 When to Recompile
 
-| What you changed | What to run |
-|------------------|-------------|
-| Body text | Ctrl+S (automatic) |
-| Added/changed a \parencite{} citation | Ctrl+S (includes Biber) |
-| Added a new \label{} cross-reference | Ctrl+S (includes two XeLaTeX passes) |
-| Changed `refs.bib` | Ctrl+S (includes Biber) |
-| Added a figure/table | Ctrl+S (automatic) |
-| Changed formatting in uoathesis.cls | Ctrl+S (full rebuild) |
+Any edit is rebuilt by Ctrl+S. A full rebuild is only needed after changing `uoathesis.cls`.
 
 ---
 
 ## 16. Format Customization
 
-All formatting is defined in `uoathesis.cls`:
+Most formatting is defined in `uoathesis.cls`; build settings live in `.vscode` and `.latexmkrc`.
 
 | What to change | Position | How |
 |----------------|----------|-----|
@@ -873,7 +860,7 @@ All formatting is defined in `uoathesis.cls`:
 | Caption format | Search `{caption}` | `labelfont/justification/font` parameters |
 | Bibliography style | Search `style=apa` | `style=apa` → `style=ieee` |
 | Title-page layout | Search `\renewcommand{\maketitle}` | Adjust spacing with `\vspace*{}` |
-| Page-number position | Search `\fancyfoot[C]` | `C` → `L` (left) / `R` (right) |
+| Page-number position | Search `\fancyfoot[C]` (two occurrences) | `C` → `L` (left) / `R` (right) |
 
 ### 16.1 Customizing Captions
 
@@ -896,18 +883,13 @@ All formatting is defined in `uoathesis.cls`:
 | Illegal unit of measure | `\\` followed by `[` is misinterpreted | Insert `{}` between `\\` and `[` |
 | Bibliography is empty | No \parencite{} in the text, or Biber was not run | Add a citation + Ctrl+S |
 | Chapter missing from the table of contents | The .tex file does not start with \chapter{} | Check the first line of the file |
-| `font not found` on macOS/Linux | Neither Times New Roman nor TeX Gyre Termes is available | The class falls back to TeX Gyre Termes automatically; if that also fails, install `texlive-fonts-extra` (Linux) or MacTeX |
-| Algorithm environment undefined | Outdated build | Ctrl+S to rebuild |
+| `font not found` on macOS/Linux | Neither font is installed | Install TeX Gyre Termes (`texlive-fonts-extra` on Linux, MacTeX on macOS), or set \setmainfont to a font you have |
 
 ---
 
 ## 18. Writing Workflow Suggestions
 
-1. **Fill in the metadata** → edit `\ThesisTitle` through `\ThesisYear` at the top of `main.tex`.
-2. **Write an outline** → add \chapter{} + \section{} skeletons in each `chapters/*.tex`.
-3. **Compile to check the layout** → Ctrl+S builds automatically.
-4. **Fill in the content** → write one subsection at a time, save, and check the output.
-5. **Add citations** → copy BibTeX from Google Scholar → paste into `refs.bib` → cite with `\parencite{}` in the text.
-6. **Add figures/tables** → put figures in `figures/` and use `\includegraphics`; use the three-line table template for tables.
-7. **Add terminology** → edit the corresponding frontmatter table for acronyms, glossary terms, or symbols.
-8. **Final check** → Ctrl+S and confirm there are no build errors; check the PDF layout.
+1. Fill in the metadata at the top of `main.tex`.
+2. Add chapter and section skeletons in `chapters/*.tex`.
+3. Write one subsection at a time; press Ctrl+S after each one.
+4. Add citations, figures, tables and terminology; check the final PDF.
