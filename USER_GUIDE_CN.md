@@ -4,7 +4,7 @@
 >
 > English README: [README.md](README.md) · 中文 README：[README_CN.md](README_CN.md)
 
-> 基于 uoathesis.cls v1.0（2026/05/13）· main.tex v1.0.7
+> 基于 uoathesis.cls v1.0（2026/05/13）· main.tex v1.0.8
 
 ---
 
@@ -19,7 +19,7 @@ UoA_Thesis_Template/
 │   └── settings.json         ← VS Code 编译配置（保存即自动编译）
 ├── frontmatter/
 │   ├── abstract.tex          ← 摘要（≤350 词）
-│   ├── dedication.tex        ← 致献（可选，不需要可留空）
+│   ├── dedication.tex        ← 致献（可选；不需要时注释掉 main.tex 里的 \include）
 │   ├── acknowledgements.tex  ← 致谢
 │   ├── acronyms.tex          ← 缩略语表（表格形式）
 │   ├── glossaries.tex        ← 术语表（表格形式）
@@ -52,6 +52,8 @@ UoA_Thesis_Template/
 | uoathesis.cls | ⚠️ 偶尔 — 改格式才动（字体/行距/页边距） |
 | .latexmkrc | ❌ 不需要 |
 
+> `dedication.tex` 是可选的。留空仍会生成空白致献页和目录条目；不需要时请删除 `main.tex` 里的 `\include{frontmatter/dedication}`。
+
 > ⚠️ **必须使用 XeLaTeX 编译**：`uoathesis.cls` 使用 `fontspec` 调用系统字体，
 > pdfLaTeX 不支持。VS Code 和 Overleaf 都请选择 **XeLaTeX**。
 
@@ -72,9 +74,9 @@ UoA_Thesis_Template/
 ```
 
 **封面自动生成的内容**：
-> 论文题目 → 作者姓名 → 学位声明（"A thesis submitted in partial fulfilment..."）→ 年份
+> 论文题目 → 副标题（如填写）→ 作者姓名 → "A thesis submitted in partial fulfilment of the requirements for the degree of <Degree> in <Subject>, <University>, <Year>."
 
-封面只显示题目、作者、学位声明和年份（不含导师姓名和校徽）。
+封面显示题目、副标题（如填写）、作者、学位/专业/大学和年份；不显示导师（`\ThesisSupervisor` 只存储，不打印）和校徽。
 
 ---
 
@@ -141,6 +143,8 @@ This thesis aims to:
 \end{enumerate}
 ```
 
+> `chapters/01_introduction.tex` 已经定义了 `\label{chap:introduction}`。如果把这段模板粘到该文件里，不要重复添加 label；新建文件时请用唯一的 key。
+
 ### 4.2 层级结构
 
 | 命令 | 层级 | 编号格式 |
@@ -160,6 +164,8 @@ This thesis aims to:
    \include{chapters/07_new_chapter}
    ```
 3. 保存 → 自动编译
+
+> 示例章节默认就是第 7 章。如果保留示例章，新增第 7 章前先注释掉 `\include{chapters/examples}`；否则新章节会变成第 8 章。
 
 ### 4.4 交叉引用章节
 
@@ -247,7 +253,7 @@ Several approaches have been proposed \parencite{he2016deep,vaswani2017attention
 | \citeyear{vaswani2017attention} | 2017 |
 | \parencite{he2016deep,vaswani2017attention} | (He et al., 2016; Vaswani et al., 2017) |
 
-> 上面的引用 key 只是示例，请替换成 `refs.bib` 里已经存在的条目。
+> 上面的引用 key 只是示例。`bibliography/refs.bib` 里已有：`chen2023survey`、`example2024`、`examplebook2023`、`ietf2024`、`kim2023dissertation`、`liu2024cnn`、`moore2024documentation`、`patel2024optimisation`、`wang2024thesis`。可以先用这些测试 `\parencite`，再加入自己的条目。
 
 ### 5.3 编译引用
 
@@ -490,7 +496,7 @@ outperforms all other algorithms.
 ```latex
 \begin{algorithm}[htbp]
   \caption{Gradient Descent Optimisation}
-  \label{alg:gd}
+  \label{alg:gradient_descent}
   \SetKwInput{KwParams}{Parameters}
   \KwParams{Learning rate $\eta$, max iterations $T$}
   \SetKwInput{KwInit}{Initialise}
@@ -539,19 +545,21 @@ outperforms all other algorithms.
 
 ### 9.2 引用命令
 
+下面的 key 和编号来自示例章节；请把 label 换成你自己文档里的。
+
 ```latex
 Chapter~\ref{chap:introduction}       → Chapter 1
-Section~\ref{sec:background}          → Section 1.1
-Figure~\ref{fig:setup}                → Figure 7.1
+Section~\ref{sec:figures}             → Section 7.6
+Figure~\ref{fig:apparatus}            → Figure 7.1
 Table~\ref{tab:performance}           → Table 7.1
-Equation~\ref{eq:einstein}            → Equation 7.1
-Algorithm~\ref{alg:gd}                → Algorithm 1
+Equation~\ref{eq:mse}                 → Equation 7.1
+Algorithm~\ref{alg:gradient_descent}  → Algorithm 1
 Page~\pageref{chap:introduction}      → Page 1
 ```
 
 **同时引用多个**：
 ```latex
-Figures~\ref{fig:setup} and~\ref{fig:comparison}
+Figures~\ref{fig:apparatus} and~\ref{fig:comparison}
 Chapters~\ref{chap:introduction}--\ref{chap:methodology}
 ```
 
@@ -645,7 +653,9 @@ the rest mass and $c$ is the speed of light in vacuum.
 \end{equation}
 ```
 
-引用：Equation~\ref{eq:mse} → Equation 1.1
+引用：Equation~\ref{eq:mse} → Equation 7.1（该 label 定义在示例章节 `chapters/examples.tex`）。
+
+> `eq:mse` 已在示例章节中使用。若把这段代码粘到 `chapters/examples.tex`，请换一个 label，避免重复定义警告；自己的章节也用唯一 key。
 
 ### 11.4 多行对齐公式（align）
 
@@ -727,7 +737,7 @@ This claim is supported by multiple independent studies\footnote{See
 
 ## 14. 缩略语、术语表、符号表
 
-三张表都是普通 LaTeX 表格，直接编辑对应的 `.tex` 文件。
+三张表都是普通 LaTeX 表格，直接编辑对应的 `.tex` 文件。下面的表格行均为示例，请替换成自己的条目。
 
 ### 14.1 缩略语（Acronyms）
 

@@ -4,7 +4,7 @@
 >
 > English README: [README.md](README.md)
 
-> Based on uoathesis.cls v1.0 (2026/05/13) · main.tex v1.0.7
+> Based on uoathesis.cls v1.0 (2026/05/13) · main.tex v1.0.8
 
 ---
 
@@ -19,7 +19,7 @@ UoA_Thesis_Template/
 │   └── settings.json         ← VS Code build configuration (build on save)
 ├── frontmatter/
 │   ├── abstract.tex          ← Abstract (≤350 words)
-│   ├── dedication.tex        ← Dedication (optional; leave empty if not needed)
+│   ├── dedication.tex        ← Dedication (optional; remove its \include if not needed)
 │   ├── acknowledgements.tex  ← Acknowledgements
 │   ├── acronyms.tex          ← Acronyms (table)
 │   ├── glossaries.tex        ← Glossary (table)
@@ -52,6 +52,8 @@ UoA_Thesis_Template/
 | uoathesis.cls | ⚠️ Occasionally — only for formatting changes (font, spacing, margins) |
 | .latexmkrc | ❌ No |
 
+> `dedication.tex` is optional. An empty file still creates a blank Dedication page and a ToC entry; remove `\include{frontmatter/dedication}` from `main.tex` if you do not need it.
+
 > ⚠️ **XeLaTeX is required**: `uoathesis.cls` uses `fontspec` to access system fonts.
 > pdfLaTeX is not supported. Select **XeLaTeX** in both VS Code and Overleaf.
 
@@ -72,9 +74,9 @@ Open `main.tex` and edit the metadata fields at the top (from `\ThesisTitle` to 
 ```
 
 **What the title page generates automatically**:
-> Thesis title → author name → degree statement ("A thesis submitted in partial fulfilment...") → year
+> Thesis title → optional subtitle → author name → "A thesis submitted in partial fulfilment of the requirements for the degree of <Degree> in <Subject>, <University>, <Year>."
 
-The title page shows title, author, degree statement and year only (no supervisor, no logo).
+The title page shows the title, optional subtitle, author, degree/subject/university and year. It does not show a supervisor (`\ThesisSupervisor` is stored but not printed) or a logo.
 
 ---
 
@@ -141,6 +143,8 @@ This thesis aims to:
 \end{enumerate}
 ```
 
+> `chapters/01_introduction.tex` already defines `\label{chap:introduction}`. If you paste this template into that file, keep the label once; in a new file, use a unique key.
+
 ### 4.2 Heading Levels
 
 | Command | Level | Numbering |
@@ -160,6 +164,8 @@ To add Chapter 7:
    \include{chapters/07_new_chapter}
    ```
 3. Save → the document builds automatically.
+
+> The demo chapter is already Chapter 7. If you keep it, comment out `\include{chapters/examples}` before adding your own Chapter 7; otherwise your new chapter becomes Chapter 8.
 
 ### 4.4 Cross-Reference Chapters
 
@@ -247,7 +253,7 @@ Several approaches have been proposed \parencite{he2016deep,vaswani2017attention
 | \citeyear{vaswani2017attention} | 2017 |
 | \parencite{he2016deep,vaswani2017attention} | (He et al., 2016; Vaswani et al., 2017) |
 
-> The citation keys above are examples. Replace them with keys that already exist in `refs.bib`.
+> The citation keys above are examples. Keys already in `bibliography/refs.bib`: `chen2023survey`, `example2024`, `examplebook2023`, `ietf2024`, `kim2023dissertation`, `liu2024cnn`, `moore2024documentation`, `patel2024optimisation`, `wang2024thesis`. Use one of these to test `\parencite` before adding your own.
 
 ### 5.3 Compile Citations
 
@@ -488,7 +494,7 @@ The template includes the `algorithm2e` package for standard pseudocode.
 ```latex
 \begin{algorithm}[htbp]
   \caption{Gradient Descent Optimisation}
-  \label{alg:gd}
+  \label{alg:gradient_descent}
   \SetKwInput{KwParams}{Parameters}
   \KwParams{Learning rate $\eta$, max iterations $T$}
   \SetKwInput{KwInit}{Initialise}
@@ -537,19 +543,21 @@ The template includes the `algorithm2e` package for standard pseudocode.
 
 ### 9.2 Reference Commands
 
+The keys and numbers below are from the demo chapter; replace them with labels from your own document.
+
 ```latex
 Chapter~\ref{chap:introduction}       → Chapter 1
-Section~\ref{sec:background}          → Section 1.1
-Figure~\ref{fig:setup}                → Figure 7.1
+Section~\ref{sec:figures}             → Section 7.6
+Figure~\ref{fig:apparatus}            → Figure 7.1
 Table~\ref{tab:performance}           → Table 7.1
-Equation~\ref{eq:einstein}            → Equation 7.1
-Algorithm~\ref{alg:gd}                → Algorithm 1
+Equation~\ref{eq:mse}                 → Equation 7.1
+Algorithm~\ref{alg:gradient_descent}  → Algorithm 1
 Page~\pageref{chap:introduction}      → Page 1
 ```
 
 **Reference multiple items**:
 ```latex
-Figures~\ref{fig:setup} and~\ref{fig:comparison}
+Figures~\ref{fig:apparatus} and~\ref{fig:comparison}
 Chapters~\ref{chap:introduction}--\ref{chap:methodology}
 ```
 
@@ -643,7 +651,9 @@ the rest mass and $c$ is the speed of light in vacuum.
 \end{equation}
 ```
 
-Reference: Equation~\ref{eq:mse} → Equation 1.1
+Reference: Equation~\ref{eq:mse} → Equation 7.1 (the label is defined in `chapters/examples.tex`, the demo chapter).
+
+> `eq:mse` is already used in the demo chapter. If you paste this snippet into `chapters/examples.tex`, rename the label to avoid a duplicate-label warning; in your own chapter, use a unique key.
 
 ### 11.4 Multi-Line Aligned Equations (align)
 
@@ -725,7 +735,7 @@ This claim is supported by multiple independent studies\footnote{See
 
 ## 14. Acronyms, Glossary, and Nomenclature
 
-Three plain LaTeX tables; edit the matching `.tex` file.
+Three plain LaTeX tables; edit the matching `.tex` file. The rows below are examples; replace them with your own entries.
 
 ### 14.1 Acronyms
 

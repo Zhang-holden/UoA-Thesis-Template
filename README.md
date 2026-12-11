@@ -35,7 +35,7 @@ A LaTeX template based on the University of Auckland thesis formatting guideline
 > **XeLaTeX is required** (`uoathesis.cls` uses `fontspec`); pdfLaTeX is not supported.
 >
 > Local builds use `xelatex -> biber -> xelatex x2`; no `latexmk` or Perl is needed. Overleaf runs `latexmk` server-side.
-> The demo uses `example-image-a/b`, provided by the TeX distribution (`mwe` package). On MiKTeX, allow automatic package installation during the first build.
+> The demo uses `example-image-a/b` from the TeX distribution (`mwe` package) and `figures/UoA_logo.png`. On MiKTeX, allow automatic package installation during the first build.
 
 ### Option 2: Overleaf
 

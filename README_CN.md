@@ -35,7 +35,7 @@
 > **必须使用 XeLaTeX**（`uoathesis.cls` 依赖 `fontspec`）；pdfLaTeX 不支持。
 >
 > 本地使用 `xelatex -> biber -> xelatex x2`；不需要 `latexmk` 或 Perl。Overleaf 在服务器端使用 `latexmk`。
-> 示例图使用 TeX 发行版自带的 `example-image-a/b`（由 `mwe` 宏包提供）。MiKTeX 第一次编译时请允许自动安装宏包。
+> 示例图使用 TeX 发行版自带的 `example-image-a/b`（由 `mwe` 宏包提供）以及 `figures/UoA_logo.png`。MiKTeX 第一次编译时请允许自动安装宏包。
 
 ### 方式二：Overleaf
 
