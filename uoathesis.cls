@@ -14,34 +14,38 @@
 % ============================================================
 %  1. Base Class
 % ============================================================
-\LoadClass[12pt,a4paper]{report}                              %字体大小可调，A4纸张
+\LoadClass[12pt,a4paper]{report}                              % Font size and paper size adjustable / 字体大小可调，A4 纸张
 
 % ============================================================
 %  2. Typography — XeLaTeX + Times New Roman (per UoA guide)
+%     字体与排版
 % ============================================================
 \RequirePackage{fontspec}
-% ── 字体选择 ──────────────────────────────────────────
-% Windows 用户：保持 Times New Roman（系统自带）
-% macOS / Linux 用户：推荐改为 TeX Gyre Termes（开源等价字体，需安装 tex-gyre）
-%   用法：把下面这行注释掉，取消下一行注释即可
-\setmainfont{Times New Roman}                                 %字体类型可调
-% \setmainfont{TeX Gyre Termes}                              % 开源替代字体
+% ── Font selection / 字体选择 ──────────────────────────
+% Windows: keep Times New Roman (bundled with the OS).
+% Windows 用户：保持 Times New Roman（系统自带）。
+% macOS / Linux: switch to TeX Gyre Termes (open-source equivalent).
+% macOS / Linux 用户：推荐改为 TeX Gyre Termes（开源等价字体）。
+% Usage: comment out the line below and uncomment the next one.
+% 用法：把下面这行注释掉，取消下一行注释即可。
+\setmainfont{Times New Roman}                                 % Font family adjustable / 字体类型可调
+% \setmainfont{TeX Gyre Termes}                              % Open-source alternative / 开源替代字体
 \RequirePackage{etoolbox}
 \RequirePackage{xcolor}
 \RequirePackage{graphicx}
 \RequirePackage{booktabs}
 \RequirePackage{csquotes}
 \RequirePackage{enumitem}
-\RequirePackage{amsmath}                                     %数学公式（align, equation 等）
-\RequirePackage[linesnumbered,ruled,vlined]{algorithm2e}     %伪代码/算法块
-\RequirePackage{array}                                       %表格列格式（>{} 语法）
-\RequirePackage{pdflscape}                                   %横排页面（旋转90度大表格）
-\RequirePackage{placeins}                                    %\FloatBarrier 阻止图表浮动过远
+\RequirePackage{amsmath}                                     % Math formulas (align, equation, etc.) / 数学公式（align、equation 等）
+\RequirePackage[linesnumbered,ruled,vlined]{algorithm2e}     % Pseudocode / algorithm blocks / 伪代码、算法块
+\RequirePackage{array}                                       % Table column formatting (>{} syntax) / 表格列格式（>{} 语法）
+\RequirePackage{pdflscape}                                   % Landscape pages (wide tables) / 横排页面（旋转 90 度大表格）
+\RequirePackage{placeins}                                    % \FloatBarrier keeps floats within a section / 阻止图表浮动过远
 
 % ============================================================
 %  3. Page Geometry
 % ============================================================
-\RequirePackage[                                               %页面格式可调
+\RequirePackage[                                               % Page geometry adjustable / 页面格式可调
   a4paper,
   left=25mm,
   right=20mm,
@@ -54,7 +58,7 @@
 %  4. Spacing — 1.5 line spacing + compact floats
 % ============================================================
 \RequirePackage{setspace}
-\onehalfspacing                                               %行距可调（1.5）
+\onehalfspacing                                               % 1.5 line spacing / 行距 1.5 倍
 
 % Tighten float spacing (default values are: textfloatsep 20pt,
 % intextsep 12pt, floatsep 12pt — reduced for a more compact layout)
@@ -63,13 +67,13 @@
 \setlength{\floatsep}{10pt plus 2pt minus 2pt}
 
 % ============================================================
-%  5. Headers & Footers — page numbers bottom centre
+%  5. Headers & Footers — page numbers bottom centre / 页眉页脚
 % ============================================================
 \RequirePackage{fancyhdr}
 \RequirePackage{emptypage}
 
 % ============================================================
-%  6. Captions — bold label, small font, centred
+%  6. Captions — bold label, small font, centred / 图表标题
 % ============================================================
 \RequirePackage[labelfont=bf,labelsep=quad,justification=centering,font=small]{caption}
 \RequirePackage{subcaption}
@@ -87,23 +91,23 @@
 }
 
 % ============================================================
-%  8. Long Quotations — 10mm left indent, single spaced, no quote marks
+%  8. Long Quotations — 10mm left indent, single spaced, no quote marks / 长引文
 %     UoA: "indented 10mm from the left-hand margin ... quote-marks omitted"
 % ============================================================
-\RequirePackage{quoting}                                      %长引文环境
+\RequirePackage{quoting}                                      % Long quotation environment / 长引文环境
 \newenvironment{uoaquote}
   {\begin{quoting}[leftmargin=10mm,rightmargin=0mm,font=singlespacing]\small}
   {\end{quoting}}
 
 % ============================================================
-%  9. Footnotes — Arabic numerals, consecutive per chapter
+%  9. Footnotes — Arabic numerals, consecutive per chapter / 脚注
 % ============================================================
 \RequirePackage[perpage]{footmisc}
 
 % ============================================================
-% 10. Bibliography — APA via biblatex + biber
+% 10. Bibliography — APA via biblatex + biber / 参考文献
 % ============================================================
-\RequirePackage[style=apa,backend=biber]{biblatex}             %参考文献格式可调
+\RequirePackage[style=apa,backend=biber]{biblatex}             % Bibliography style adjustable / 参考文献格式可调
 
 % ============================================================
 % 11. THESIS METADATA COMMANDS
@@ -128,11 +132,11 @@
 \newcommand{\ThesisSubject}[1]{\renewcommand{\uoathesissubject}{#1}}
 \newcommand{\ThesisDepartment}[1]{\renewcommand{\uoathesisdepartment}{#1}}
 \newcommand{\ThesisUniversity}[1]{\renewcommand{\uoathesisuniversity}{#1}}
-\newcommand{\ThesisSupervisor}[1]{\renewcommand{\uoathesissupervisor}{#1}}  % 不用于封面
+\newcommand{\ThesisSupervisor}[1]{\renewcommand{\uoathesissupervisor}{#1}}  % Not used on the title page / 不用于封面
 \newcommand{\ThesisYear}[1]{\renewcommand{\uoathesisyear}{#1}}
 
 % ============================================================
-% 12. TITLE PAGE — UoA Guidelines
+% 12. TITLE PAGE — UoA Guidelines / 封面
 %     Title top third | Author middle | Degree statement lower third
 %     No logo, no supervisor on title page
 %     UoA: "The title page must not include the name of the supervisor or any logo"
@@ -168,7 +172,7 @@
 \makeatother
 
 % ============================================================
-% 13. FRONTMATTER — Roman numerals, plain page style
+% 13. FRONTMATTER — Roman numerals, plain page style / 前置部分
 % ============================================================
 \makeatletter
 \newcommand{\frontmatter}{%
@@ -179,7 +183,7 @@
 \makeatother
 
 % ============================================================
-% 14. MAINMATTER — Arabic numerals, page numbers bottom centre
+% 14. MAINMATTER — Arabic numerals, page numbers bottom centre / 正文
 % ============================================================
 \makeatletter
 \newcommand{\mainmatter}{%

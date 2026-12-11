@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────
-# LaTeX 中间编译文件
+# LaTeX build artifacts / LaTeX 中间编译文件
 # ──────────────────────────────────────────
 *.aux
 *.bbl
@@ -34,16 +34,17 @@
 *.xdv
 *-SAVE-ERROR
 
-# Biber PAR cache (Windows / Git Bash)
+# Biber PAR cache, Windows / Git Bash / Biber PAR 缓存
 par-*
 
 # ──────────────────────────────────────────
-# 只忽略生成的 main.pdf；图片可能是 PDF，不能全局忽略 *.pdf
+# Only ignore generated main.pdf; figures may also be PDF, so do not ignore *.pdf globally.
+# 只忽略生成的 main.pdf；图片可能是 PDF，不能全局忽略 *.pdf。
 # ──────────────────────────────────────────
 main.pdf
 
 # ──────────────────────────────────────────
-# 操作系统杂项
+# OS metadata / 操作系统杂项
 # ──────────────────────────────────────────
 Thumbs.db
 .DS_Store
@@ -51,5 +52,5 @@ Thumbs.db
 *.swp
 *~
 
-# local backups
+# Local backups / 本地备份
 *.bak-*
