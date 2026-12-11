@@ -32,10 +32,12 @@
 *.snm
 *.vrb
 *.xdv
+*.loa
+*.lol
 *-SAVE-ERROR
 
 # Biber PAR cache, Windows / Git Bash / Biber PAR 缓存
-par-*
+par-*/
 
 # ──────────────────────────────────────────
 # Only ignore generated main.pdf; figures may also be PDF, so do not ignore *.pdf globally.

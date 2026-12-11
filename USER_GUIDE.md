@@ -4,7 +4,7 @@
 >
 > English README: [README.md](README.md) · Bilingual README: [README_BILINGUAL.md](README_BILINGUAL.md)
 
-> Based on uoathesis.cls v1.0 — University of Auckland Sub-Doctoral Thesis Template
+> Based on uoathesis.cls v1.0 (2026/05/13) · main.tex v1.0.5
 
 ---
 
@@ -14,7 +14,7 @@
 UoA_Thesis_Template/
 ├── main.tex                  ← Metadata + includes all chapters
 ├── uoathesis.cls             ← Document class (fonts, margins, spacing, headings, etc.)
-├── .latexmkrc                ← Overleaf build configuration (zero-config upload)
+├── .latexmkrc                ← Overleaf build configuration (still select XeLaTeX)
 ├── .vscode/
 │   └── settings.json         ← VS Code build configuration (build on save)
 ├── frontmatter/
@@ -148,7 +148,7 @@ This thesis aims to:
 | \chapter{} | Chapter | Chapter 1, Chapter 2... |
 | \section{} | Section | 1.1, 1.2, 2.1... |
 | \subsection{} | Subsection | 1.1.1, 1.1.2... |
-| \subsubsection{} | Sub-subsection | 1.1.1.1... (unnumbered, bold italic) |
+| \subsubsection{} | Sub-subsection | 1.1.1.1... (unnumbered, bold) |
 
 ### 4.3 Add a New Chapter
 
@@ -166,10 +166,10 @@ To add Chapter 7:
 ```latex
 % Put the label at the chapter heading
 \chapter{Introduction}
-\label{chap:intro}
+\label{chap:introduction}
 
 % Reference it elsewhere
-As discussed in Chapter~\ref{chap:intro}, ...
+As discussed in Chapter~\ref{chap:introduction}, ...
 The background is covered in Section~\ref{sec:background}.
 ```
 
@@ -247,12 +247,14 @@ Several approaches have been proposed \parencite{he2016deep,vaswani2017attention
 | \citeyear{vaswani2017attention} | 2017 |
 | \parencite{he2016deep,vaswani2017attention} | (He et al., 2016; Vaswani et al., 2017) |
 
+> The citation keys above are examples. Replace them with keys that already exist in `refs.bib`.
+
 ### 5.3 Compile Citations
 
 After adding a new citation, save the file (Ctrl+S) to build automatically, or trigger the build manually:
 
 ```text
-Ctrl+Alt+B → select "xelatex → biber → xelatex × 2"
+Ctrl+Alt+B → select "xelatex -> biber -> xelatex x2"
 ```
 
 > ⚠️ The build chain must include Biber; otherwise citations appear as (???). Saving triggers the full chain, so you do not need to run Biber separately.
@@ -458,6 +460,31 @@ outperforms all other algorithms.
 
 ---
 
+### 7.6 Landscape Tables
+
+If a table is too wide for a portrait page, place it in a `landscape` environment. The page is rotated 90 degrees in the PDF.
+
+```latex
+\begin{landscape}
+\begin{table}[H]
+  \centering
+  \caption{Wide table example.}
+  \label{tab:wide}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Item & A & B & C & D \\
+    \midrule
+    Value & 1 & 2 & 3 & 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{landscape}
+```
+
+Use this only for genuinely wide tables; small tables should remain on portrait pages.
+
+---
+
 ## 8. Pseudocode / Algorithm Blocks
 
 The template includes the `algorithm2e` package for standard pseudocode.
@@ -529,7 +556,7 @@ Page~\pageref{chap:introduction}      → Page 2
 **Reference multiple items**:
 ```latex
 Figures~\ref{fig:setup} and~\ref{fig:comparison}
-Chapters~\ref{chap:intro}--\ref{chap:method}
+Chapters~\ref{chap:introduction}--\ref{chap:methodology}
 ```
 
 ---
@@ -798,12 +825,12 @@ Build chain: **XeLaTeX → Biber → XeLaTeX × 2** (four steps).
 |--------|--------|
 | Everyday writing | Ctrl+S |
 | Manual build | Ctrl+Alt+B |
-| Layout preview only (no citation update) | Ctrl+Alt+B → select "xelatex × 2" |
+| Layout preview only (no citation update) | Ctrl+Alt+B → select "xelatex x2" |
 | View PDF | Ctrl+Alt+V |
 | Jump from PDF to source | Ctrl+Click the text in the PDF |
 
 > ⚠️ If you see `MiKTeX could not find the script engine 'perl'`, VS Code has selected the `latexmk` recipe.
-> This template does not need `latexmk`; select **`xelatex -> biber -> xelatex x2`**.
+> Local compilation does not need `latexmk` or Perl; Overleaf handles `latexmk` on its servers. Select **`xelatex -> biber -> xelatex x2`**.
 > To clean auxiliary files, run **LaTeX Workshop: Clean up auxiliary files**. The configuration uses `glob` and does not call `latexmk`.
 
 ### 15.2 Command-Line Compilation
@@ -818,7 +845,7 @@ xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 
 ### 15.3 Overleaf Compilation
 
-Upload the entire repository root to Overleaf, select **XeLaTeX** under **Menu → Compiler**, and click **Recompile**. `.latexmkrc` configures the build automatically.
+Upload the entire repository root to Overleaf, select **XeLaTeX** under **Menu → Compiler**, and click **Recompile**. `.latexmkrc` configures the build automatically; Overleaf runs `latexmk` on its servers, so no local Perl is needed.
 
 ### 15.4 When to Recompile
 
@@ -839,14 +866,14 @@ All formatting is defined in `uoathesis.cls`:
 
 | What to change | Position | How |
 |----------------|----------|-----|
-| Body font size | Line 17 | `[12pt]` → `[11pt]` |
-| Font | Line 27 | `Times New Roman` → `TeX Gyre Termes` |
-| Margins | Lines 44–51 | Change `left/right/top/bottom` |
-| Line spacing | Line 57 | `\onehalfspacing` → `\doublespacing` |
-| Caption format | Line 74 | `labelfont/justification/font` parameters |
-| Bibliography style | Line 106 | `style=apa` → `style=ieee` |
-| Title-page layout | Lines 141–176 | Adjust spacing with `\vspace*{}` |
-| Page-number position | Line 190 | `C` → `L` (left) / `R` (right) |
+| Body font size | Search `[12pt]` | `[12pt]` → `[11pt]` |
+| Font | Search `\IfFontExistsTF` | Uses Times New Roman if available, otherwise TeX Gyre Termes |
+| Margins | Search `left=25mm` | Change `left/right/top/bottom` |
+| Line spacing | Search `\onehalfspacing` | `\onehalfspacing` → `\doublespacing` |
+| Caption format | Search `{caption}` | `labelfont/justification/font` parameters |
+| Bibliography style | Search `style=apa` | `style=apa` → `style=ieee` |
+| Title-page layout | Search `\renewcommand{\maketitle}` | Adjust spacing with `\vspace*{}` |
+| Page-number position | Search `\fancyfoot[C]` | `C` → `L` (left) / `R` (right) |
 
 ### 16.1 Customizing Captions
 
@@ -869,7 +896,7 @@ All formatting is defined in `uoathesis.cls`:
 | Illegal unit of measure | `\\` followed by `[` is misinterpreted | Insert `{}` between `\\` and `[` |
 | Bibliography is empty | No \parencite{} in the text, or Biber was not run | Add a citation + Ctrl+S |
 | Chapter missing from the table of contents | The .tex file does not start with \chapter{} | Check the first line of the file |
-| `font not found` on macOS/Linux | Times New Roman is missing | Change line 27 of uoathesis.cls to TeX Gyre Termes |
+| `font not found` on macOS/Linux | Neither Times New Roman nor TeX Gyre Termes is available | The class falls back to TeX Gyre Termes automatically; if that also fails, install `texlive-fonts-extra` (Linux) or MacTeX |
 | Algorithm environment undefined | Outdated build | Ctrl+S to rebuild |
 
 ---

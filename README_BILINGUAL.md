@@ -16,11 +16,15 @@
 
 模板源码中的中文注释已补英文对照。
 
+> **已验证环境：** Windows + MiKTeX 25.12（XeLaTeX、Biber、LaTeX Workshop）。macOS 和 Linux 步骤已按常用配置写明，但未在实机验证。
+
 **English:**
 
 A LaTeX template based on the University of Auckland thesis formatting guidelines. It supports local editing in VS Code and online compilation on Overleaf.
 
 Chinese comments in the template source now have English counterparts (bilingual comments).
+
+> **Tested on:** Windows with MiKTeX 25.12 (XeLaTeX, Biber, LaTeX Workshop). The macOS and Linux instructions are documented but have not been tested on this machine.
 
 ---
 
@@ -47,11 +51,12 @@ Chinese comments in the template source now have English counterparts (bilingual
 
 3. **打开项目**：用 VS Code 打开**包含 `main.tex` 和 `.vscode` 的那一层文件夹**。不要只双击 `main.tex`，也不要打开它的上一层。
 
-4. **编译**：`Ctrl+S` 保存 → 自动编译（XeLaTeX → Biber → XeLaTeX × 2）
+4. **编译**：按 `Ctrl+S` 保存（macOS 为 `Cmd+S`）→ 自动编译（XeLaTeX → Biber → XeLaTeX × 2）
 
 > 本模板必须使用 **XeLaTeX** 编译（`uoathesis.cls` 依赖 `fontspec`）。pdfLaTeX 不受支持。
 >
-> `latexmk` 不是必需的；MiKTeX 的 `latexmk` 还需要单独安装 Perl。本模板默认使用 `xelatex -> biber -> xelatex x2`，不需要 Perl。
+> **本地编译不需要 `latexmk`，也不需要 Perl。** Overleaf 在服务器端用 `latexmk` 驱动，`.latexmkrc` 只给 Overleaf 用；本地使用 `xelatex -> biber -> xelatex x2`。
+> 示例章节使用 `mwe` 宏包提供的 `example-image-a/b`。MiKTeX 第一次编译时请允许自动安装宏包。
 
 **English:**
 
@@ -68,7 +73,8 @@ Chinese comments in the template source now have English counterparts (bilingual
 
 > This template **must** be compiled with **XeLaTeX** because `uoathesis.cls` uses `fontspec`. pdfLaTeX is not supported.
 >
-> `latexmk` is **not** required. On MiKTeX, `latexmk` needs a separate Perl installation. This template uses `xelatex -> biber -> xelatex x2` by default and does not need Perl.
+> **Local compilation does not require `latexmk` or Perl.** Overleaf runs `latexmk` on its servers; `.latexmkrc` is only for Overleaf. This template uses `xelatex -> biber -> xelatex x2` locally.
+> The demo chapter uses `example-image-a/b` from the `mwe` package. On MiKTeX, allow automatic package installation during the first build.
 
 ### 3.2 方式二：Overleaf（免费版编译大论文可能超时） / Option 2: Overleaf (the free plan may time out on a large thesis)
 
@@ -126,9 +132,9 @@ VS Code has selected the default `latexmk` recipe. This template does not need `
 | macOS | **Times New Roman** 或 **TeX Gyre Termes**<br>**Times New Roman** or **TeX Gyre Termes** | MacTeX 已包含 TeX Gyre / MacTeX includes TeX Gyre |
 | Linux | **TeX Gyre Termes** | 安装 / Install `texlive-fonts-extra` |
 
-**中文：** **切换字体**：编辑 `uoathesis.cls`，找到 `\setmainfont{Times New Roman}`，注释掉；再取消下一行 `\setmainfont{TeX Gyre Termes}` 的注释。
+**中文：** **字体选择**：模板会优先使用 Times New Roman；没有则自动回退到 TeX Gyre Termes。如需强制指定，编辑 `uoathesis.cls` 里的 `\setmainfont`。
 
-**English:** **To switch fonts**: open `uoathesis.cls`, comment out `\setmainfont{Times New Roman}`, and uncomment the next line, `\setmainfont{TeX Gyre Termes}`.
+**English:** **Font selection**: the class uses Times New Roman if available; otherwise it falls back to TeX Gyre Termes. To force a font, edit `\setmainfont` in `uoathesis.cls`.
 
 ---
 
@@ -139,6 +145,7 @@ UoA_Thesis_Template/
 ├── main.tex                  ← 主文件：元数据 + 章节串联 / Entry point: metadata + chapter includes
 ├── uoathesis.cls             ← 格式类文件（字体/页边距/行距等） / Document class (fonts, margins, spacing, etc.)
 ├── .latexmkrc                ← Overleaf 编译配置 / Overleaf build configuration
+├── .vscode/settings.json     ← VS Code 编译配置 / VS Code build configuration
 ├── frontmatter/              ← 摘要、致谢、术语表等 / Abstract, acknowledgements, glossaries, etc.
 ├── chapters/                 ← 各章节 .tex 文件 / Chapter .tex files
 ├── appendix/                 ← 附录 / Appendices

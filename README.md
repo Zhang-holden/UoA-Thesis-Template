@@ -11,6 +11,8 @@ A LaTeX template based on the University of Auckland thesis formatting guideline
 
 Chinese comments in the template source now have English counterparts (bilingual comments).
 
+> **Tested on:** Windows with MiKTeX 25.12 (XeLaTeX, Biber, LaTeX Workshop). The macOS and Linux instructions are documented but have not been tested on this machine.
+
 ---
 
 ## Preview
@@ -34,7 +36,8 @@ Chinese comments in the template source now have English counterparts (bilingual
 
 > This template **must** be compiled with **XeLaTeX** because `uoathesis.cls` uses `fontspec`. pdfLaTeX is not supported.
 >
-> `latexmk` is **not** required. On MiKTeX, `latexmk` needs a separate Perl installation. This template uses `xelatex -> biber -> xelatex x2` by default and does not need Perl.
+> **Local compilation does not require `latexmk` or Perl.** Overleaf runs `latexmk` on its servers; `.latexmkrc` is only for Overleaf. This template uses `xelatex -> biber -> xelatex x2` locally.
+> The demo chapter uses `example-image-a/b` from the `mwe` package. On MiKTeX, allow automatic package installation during the first build.
 
 ### Option 2: Overleaf
 
@@ -69,7 +72,7 @@ VS Code has selected the default `latexmk` recipe. This template does not need `
 | macOS | **Times New Roman** or **TeX Gyre Termes** | MacTeX includes TeX Gyre |
 | Linux | **TeX Gyre Termes** | Install `texlive-fonts-extra` |
 
-**To switch fonts**: open `uoathesis.cls`, comment out `\setmainfont{Times New Roman}`, and uncomment the next line, `\setmainfont{TeX Gyre Termes}`.
+**Font selection**: the class uses Times New Roman if available; otherwise it falls back to TeX Gyre Termes. To force a font, edit `\setmainfont` in `uoathesis.cls`.
 
 ---
 
@@ -80,6 +83,7 @@ UoA_Thesis_Template/
 ├── main.tex                  ← Entry point: metadata + chapter includes
 ├── uoathesis.cls             ← Document class (fonts, margins, spacing, etc.)
 ├── .latexmkrc                ← Overleaf build configuration
+├── .vscode/settings.json     ← VS Code build configuration
 ├── frontmatter/              ← Abstract, acknowledgements, glossaries, etc.
 ├── chapters/                 ← Chapter .tex files
 ├── appendix/                 ← Appendices

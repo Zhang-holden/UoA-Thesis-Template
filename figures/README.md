@@ -2,7 +2,7 @@
 
 [中文版](README_CN.md)
 
-Put figure files here (PNG, JPG, PDF, or SVG).
+Put figure files here (PNG, JPG, or PDF). Export vector figures as PDF.
 
 In `main.tex` or a chapter file, include them with a path relative to the project root:
 

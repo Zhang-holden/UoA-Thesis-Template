@@ -22,14 +22,17 @@
 % ============================================================
 \RequirePackage{fontspec}
 % ── Font selection / 字体选择 ──────────────────────────
-% Windows: keep Times New Roman (bundled with the OS).
-% Windows 用户：保持 Times New Roman（系统自带）。
-% macOS / Linux: switch to TeX Gyre Termes (open-source equivalent).
-% macOS / Linux 用户：推荐改为 TeX Gyre Termes（开源等价字体）。
-% Usage: comment out the line below and uncomment the next one.
-% 用法：把下面这行注释掉，取消下一行注释即可。
-\setmainfont{Times New Roman}                                 % Font family adjustable / 字体类型可调
-% \setmainfont{TeX Gyre Termes}                              % Open-source alternative / 开源替代字体
+% Use Times New Roman if available; otherwise fall back to TeX Gyre Termes.
+% 如果系统有 Times New Roman 就用它；否则自动改用 TeX Gyre Termes。
+% Windows normally has Times New Roman. Linux/macOS can install TeX Gyre
+% through texlive-fonts-extra or MacTeX.
+% Windows 通常自带 Times New Roman；Linux/macOS 可通过 texlive-fonts-extra 或 MacTeX 安装 TeX Gyre。
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
+% Manual override / 手动指定字体：
+% \setmainfont{Times New Roman}
+% \setmainfont{TeX Gyre Termes}
 \RequirePackage{etoolbox}
 \RequirePackage{xcolor}
 \RequirePackage{graphicx}
@@ -37,10 +40,12 @@
 \RequirePackage{csquotes}
 \RequirePackage{enumitem}
 \RequirePackage{amsmath}                                     % Math formulas (align, equation, etc.) / 数学公式（align、equation 等）
+\RequirePackage{amssymb}                                    % AMS symbols such as \mathbb / AMS 符号（如 \mathbb）
 \RequirePackage[linesnumbered,ruled,vlined]{algorithm2e}     % Pseudocode / algorithm blocks / 伪代码、算法块
 \RequirePackage{array}                                       % Table column formatting (>{} syntax) / 表格列格式（>{} 语法）
 \RequirePackage{pdflscape}                                   % Landscape pages (wide tables) / 横排页面（旋转 90 度大表格）
 \RequirePackage{placeins}                                    % \FloatBarrier keeps floats within a section / 阻止图表浮动过远
+\RequirePackage{float}                                       % [H] exact float placement / [H] 固定浮动体位置
 
 % ============================================================
 %  3. Page Geometry
@@ -55,13 +60,14 @@
 ]{geometry}
 
 % ============================================================
-%  4. Spacing — 1.5 line spacing + compact floats
+%  4. Spacing — 1.5 line spacing + compact floats / 行距与浮动体间距
 % ============================================================
 \RequirePackage{setspace}
 \onehalfspacing                                               % 1.5 line spacing / 行距 1.5 倍
 
 % Tighten float spacing (default values are: textfloatsep 20pt,
 % intextsep 12pt, floatsep 12pt — reduced for a more compact layout)
+% 收紧浮动体间距（默认值如上；这里改小以节省版面）。
 \setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
 \setlength{\intextsep}{12pt plus 2pt minus 2pt}
 \setlength{\floatsep}{10pt plus 2pt minus 2pt}
@@ -100,7 +106,7 @@
   {\end{quoting}}
 
 % ============================================================
-%  9. Footnotes — Arabic numerals, consecutive per chapter / 脚注
+%  9. Footnotes — Arabic numerals, per page / 脚注
 % ============================================================
 \RequirePackage[perpage]{footmisc}
 
@@ -130,7 +136,7 @@
 \newcommand{\ThesisAuthor}[1]{\renewcommand{\uoathesisauthor}{#1}}
 \newcommand{\ThesisDegree}[1]{\renewcommand{\uoathesisdegree}{#1}}
 \newcommand{\ThesisSubject}[1]{\renewcommand{\uoathesissubject}{#1}}
-\newcommand{\ThesisDepartment}[1]{\renewcommand{\uoathesisdepartment}{#1}}
+\newcommand{\ThesisDepartment}[1]{\renewcommand{\uoathesisdepartment}{#1}}  % Kept for compatibility; not printed on the title page / 保留兼容性，不在封面显示
 \newcommand{\ThesisUniversity}[1]{\renewcommand{\uoathesisuniversity}{#1}}
 \newcommand{\ThesisSupervisor}[1]{\renewcommand{\uoathesissupervisor}{#1}}  % Not used on the title page / 不用于封面
 \newcommand{\ThesisYear}[1]{\renewcommand{\uoathesisyear}{#1}}

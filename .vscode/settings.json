@@ -44,5 +44,25 @@
   ],
   "latex-workshop.view.pdf.viewer": "tab",
   "latex-workshop.message.error.show": true,
-  "latex-workshop.message.warning.show": true
+  "latex-workshop.message.warning.show": true,
+  "latex-workshop.latex.clean.fileTypes": [
+    "%DOCFILE%.aux",
+    "%DOCFILE%.bbl",
+    "%DOCFILE%.bcf",
+    "%DOCFILE%.blg",
+    "%DOCFILE%.fls",
+    "%DOCFILE%.fdb_latexmk",
+    "%DOCFILE%.log",
+    "%DOCFILE%.lof",
+    "%DOCFILE%.lot",
+    "%DOCFILE%.loa",
+    "%DOCFILE%.lol",
+    "%DOCFILE%.out",
+    "%DOCFILE%.run.xml",
+    "%DOCFILE%.toc",
+    "%DOCFILE%.xdv",
+    "%DOCFILE%.synctex.gz",
+    "%DOCFILE%.synctex(busy)",
+    "**/*.aux"
+  ]
 }

@@ -6,4 +6,4 @@
 $pdf_mode = 5;
 
 # Clean up intermediate files
-$clean_ext .= ' %R.lof %R.lot %R.toc';
+$clean_ext .= ' lof lot toc';

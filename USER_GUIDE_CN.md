@@ -4,17 +4,17 @@
 >
 > English README: [README.md](README.md) · 中英对照 README：[README_BILINGUAL.md](README_BILINGUAL.md)
 
-> 基于 uoathesis.cls v1.0 — University of Auckland Sub-Doctoral Thesis Template
+> 基于 uoathesis.cls v1.0（2026/05/13）· main.tex v1.0.5
 
 ---
 
 ## 1. 文件结构速览
 
-```
+```text
 UoA_Thesis_Template/
 ├── main.tex                  ← 元数据 + 串联所有章节
 ├── uoathesis.cls             ← 格式类文件（字体/页边距/行距/标题等）
-├── .latexmkrc                ← Overleaf 编译配置（上传到 Overleaf 零配置）
+├── .latexmkrc                ← Overleaf 编译配置（仍需选择 XeLaTeX）
 ├── .vscode/
 │   └── settings.json         ← VS Code 编译配置（保存即自动编译）
 ├── frontmatter/
@@ -80,7 +80,7 @@ UoA_Thesis_Template/
 
 ## 3. 第二步：写摘要
 
-编辑 frontmatter/abstract.tex：
+编辑 `frontmatter/abstract.tex`：
 
 ```latex
 \chapter*{Abstract}
@@ -113,7 +113,7 @@ The key contributions of this work are:
 
 ### 4.1 章节模板
 
-每个章节是一个独立 .tex 文件，按以下模板：
+每个章节是一个独立的 `.tex` 文件，按以下模板：
 
 ```latex
 \chapter{Introduction}
@@ -148,14 +148,14 @@ This thesis aims to:
 | \chapter{} | 章 | Chapter 1, Chapter 2... |
 | \section{} | 节 | 1.1, 1.2, 2.1... |
 | \subsection{} | 子节 | 1.1.1, 1.1.2... |
-| \subsubsection{} | 子子节 | 1.1.1.1...（不编号、加粗斜体） |
+| \subsubsection{} | 子子节 | 1.1.1.1...（不编号、加粗） |
 
 ### 4.3 添加新章节
 
 如果要加第 7 章：
 
-1. 创建文件 chapters/07_new_chapter.tex
-2. 在 main.tex 的 \mainmatter 区域加一行：
+1. 创建文件 `chapters/07_new_chapter.tex`
+2. 在 `main.tex` 的 `\mainmatter` 区域加一行：
    ```latex
    \include{chapters/07_new_chapter}
    ```
@@ -166,10 +166,10 @@ This thesis aims to:
 ```latex
 % 在章节标题处放标签
 \chapter{Introduction}
-\label{chap:intro}
+\label{chap:introduction}
 
 % 在别处引用
-As discussed in Chapter~\ref{chap:intro}, ...
+As discussed in Chapter~\ref{chap:introduction}, ...
 The background is covered in Section~\ref{sec:background}.
 ```
 
@@ -247,12 +247,14 @@ Several approaches have been proposed \parencite{he2016deep,vaswani2017attention
 | \citeyear{vaswani2017attention} | 2017 |
 | \parencite{he2016deep,vaswani2017attention} | (He et al., 2016; Vaswani et al., 2017) |
 
+> 上面的引用 key 只是示例，请替换成 `refs.bib` 里已经存在的条目。
+
 ### 5.3 编译引用
 
 引用了新文献后保存即自动编译（Ctrl+S），或手动：
 
 ```text
-Ctrl+Alt+B → 选 "xelatex → biber → xelatex × 2"
+Ctrl+Alt+B → 选 "xelatex -> biber -> xelatex x2"
 ```
 
 > ⚠️ 编译链必须含 Biber，否则引用显示 (???)。保存触发的是完整链，不用担心。
@@ -458,9 +460,35 @@ outperforms all other algorithms.
 
 ---
 
+### 7.6 横排宽表
+
+如果表格太宽，竖版页面放不下，可以放进 `landscape` 环境。PDF 中这一页会旋转 90 度。
+
+```latex
+\begin{landscape}
+\begin{table}[H]
+  \centering
+  \caption{宽表示例。}
+  \label{tab:wide}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    项目 & A & B & C & D \\
+    \midrule
+    数值 & 1 & 2 & 3 & 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{landscape}
+```
+
+只对确实很宽的表格使用；普通表格仍放在竖版页面。
+
+---
+
 ## 8. 如何使用伪代码 / 算法块
 
 模板内置了 `algorithm2e` 包，支持标准伪代码写法。
+
 ### 8.1 基本算法
 
 ```latex
@@ -528,7 +556,7 @@ Page~\pageref{chap:introduction}      → Page 2
 **同时引用多个**：
 ```latex
 Figures~\ref{fig:setup} and~\ref{fig:comparison}
-Chapters~\ref{chap:intro}--\ref{chap:method}
+Chapters~\ref{chap:introduction}--\ref{chap:methodology}
 ```
 
 ---
@@ -703,11 +731,11 @@ This claim is supported by multiple independent studies\footnote{See
 
 ## 14. 缩略语、术语表、符号表
 
-三张表均改用普通 LaTeX 表格，编辑对应 .tex 文件即可，编译零额外步骤。
+三张表均改用普通 LaTeX 表格，编辑对应的 `.tex` 文件即可，编译零额外步骤。
 
 ### 14.1 缩略语（Acronyms）
 
-编辑 frontmatter/acronyms.tex：
+编辑 `frontmatter/acronyms.tex`：
 
 ```latex
 \chapter*{Acronyms}
@@ -731,7 +759,7 @@ MSE   & Mean Squared Error \\
 
 ### 14.2 术语表（Glossary）
 
-编辑 frontmatter/glossaries.tex：
+编辑 `frontmatter/glossaries.tex`：
 
 ```latex
 \chapter*{Glossary}
@@ -754,7 +782,7 @@ Backpropagation & Algorithm for computing gradients in neural networks
 
 ### 14.3 符号表（Nomenclature）
 
-编辑 frontmatter/nomenclature.tex：
+编辑 `frontmatter/nomenclature.tex`：
 
 ```latex
 \chapter*{Nomenclature}
@@ -797,12 +825,12 @@ $h$  & Planck constant                         & $6.63 \times 10^{-34}$ J·s \\
 |------|------|
 | 日常写作 | Ctrl+S 保存 |
 | 手动触发 | Ctrl+Alt+B |
-| 仅看排版（不更新引用） | Ctrl+Alt+B → 选 "xelatex × 2" |
+| 仅看排版（不更新引用） | Ctrl+Alt+B → 选 "xelatex x2" |
 | 查看 PDF | Ctrl+Alt+V |
 | PDF 反向定位源码 | Ctrl+Click PDF 上的文字 |
 
 > ⚠️ 如果看到 `MiKTeX could not find the script engine 'perl'`，说明选到了 `latexmk` 配方。
-> 本模板不需要 `latexmk`，请选择 **`xelatex -> biber -> xelatex x2`**。
+> 本地编译不需要 `latexmk`，也不需要 Perl；Overleaf 在服务器端处理 `latexmk`。请选择 **`xelatex -> biber -> xelatex x2`**。
 > 清理缓存用 VS Code 命令 **LaTeX Workshop: Clean up auxiliary files**；配置为 `glob`，不会调用 `latexmk`。
 
 ### 15.2 命令行编译
@@ -817,7 +845,7 @@ xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 
 ### 15.3 Overleaf 编译
 
-上传整个仓库根目录到 Overleaf，在 **Menu → Compiler** 选择 **XeLaTeX**，`.latexmkrc` 会自动配置编译方式，点击 **Recompile** 即可。
+上传整个仓库根目录到 Overleaf，在 **Menu → Compiler** 选择 **XeLaTeX**，`.latexmkrc` 会自动配置编译方式，点击 **Recompile** 即可。Overleaf 在服务器端运行 `latexmk`，本地不需要 Perl。
 
 ### 15.4 编译时机速查
 
@@ -834,18 +862,18 @@ xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 
 ## 16. 格式自定义
 
-所有格式定义在 uoathesis.cls 中：
+所有格式定义在 `uoathesis.cls` 中：
 
 | 想改什么 | 位置 | 改法 |
 |---------|------|------|
-| 正文字号 | 第 17 行 | `[12pt]` → `[11pt]` |
-| 字体 | 第 27 行 | `Times New Roman` → `TeX Gyre Termes` |
-| 页边距 | 第 44–51 行 | 修改 `left/right/top/bottom` 值 |
-| 行距 | 第 57 行 | `\onehalfspacing` → `\doublespacing` |
-| 图表标题格式 | 第 74 行 | `labelfont/justification/font` 参数 |
-| 参考文献格式 | 第 106 行 | `style=apa` → `style=ieee` |
-| 封面布局 | 第 141–176 行 | `\vspace*{}` 调整间距 |
-| 页码位置 | 第 190 行 | `C` → `L`（左）/ `R`（右） |
+| 正文字号 | 搜索 `[12pt]` | `[12pt]` → `[11pt]` |
+| 字体 | 搜索 `\IfFontExistsTF` | 有 Times New Roman 就用，没有自动用 TeX Gyre Termes |
+| 页边距 | 搜索 `left=25mm` | 修改 `left/right/top/bottom` 值 |
+| 行距 | 搜索 `\onehalfspacing` | `\onehalfspacing` → `\doublespacing` |
+| 图表标题格式 | 搜索 `{caption}` | `labelfont/justification/font` 参数 |
+| 参考文献格式 | 搜索 `style=apa` | `style=apa` → `style=ieee` |
+| 封面布局 | 搜索 `\renewcommand{\maketitle}` | `\vspace*{}` 调整间距 |
+| 页码位置 | 搜索 `\fancyfoot[C]` | `C` → `L`（左）/ `R`（右） |
 
 ### 16.1 图表标题自定义
 
@@ -868,12 +896,13 @@ xelatex -synctex=1 -interaction=nonstopmode -file-line-error main.tex
 | Illegal unit of measure | \\ 后紧跟 [ 被误解 | \\ 和 [ 间加 {} |
 | 参考文献列表为空 | 正文无 \parencite{} 或 Biber 没跑 | 加引用 + Ctrl+S |
 | 章节在目录中缺失 | .tex 文件不以 \chapter{} 开头 | 检查文件首行 |
-| 编译报 font not found（Mac/Linux） | Times New Roman 不存在 | uoathesis.cls 第 27 行改为 TeX Gyre Termes |
+| 编译报 font not found（Mac/Linux） | Times New Roman 和 TeX Gyre Termes 都不存在 | 模板会自动回退到 TeX Gyre Termes；如果回退也失败，安装 `texlive-fonts-extra`（Linux）或 MacTeX |
 | 算法环境报 undefined | 旧版编译 | Ctrl+S 重新编译 |
 
 ---
 
 ## 18. 写作工作流建议
+
 1. **填元数据** → 改 `main.tex` 顶部的 `\ThesisTitle` 到 `\ThesisYear`
 2. **写大纲** → 在每个 chapters/*.tex 写 \chapter{} + \section{} 骨架
 3. **编译看版式** → Ctrl+S 保存即自动编译

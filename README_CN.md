@@ -5,13 +5,20 @@
 [English README](README.md) · [中英对照审查版](README_BILINGUAL.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Compile: XeLaTeX](https://img.shields.io/badge/Compile-XeLaTeX-blue)](https://tug.org/xetex/)
 
 基于 University of Auckland 论文格式指南的 LaTeX 模板，支持 VS Code 本地编辑和 Overleaf 在线编译。
 
 模板源码中的中文注释已补英文对照。
 
+> **已验证环境：** Windows + MiKTeX 25.12（XeLaTeX、Biber、LaTeX Workshop）。macOS 和 Linux 步骤已按常用配置写明，但未在实机验证。
+
 ---
-# [点击预览PDF编译样本](https://github.com/Zhang-holden/UoA_Thesis_Template/blob/main/Sample%20File.pdf)
+
+## 预览
+
+[点击预览 PDF 编译样本](https://github.com/Zhang-holden/UoA_Thesis_Template/blob/main/Sample%20File.pdf)
+
 ## 🚀 快速开始
 
 ### 方式一：本地 VS Code（推荐）
@@ -25,11 +32,12 @@
 
 3. **打开项目**：用 VS Code 打开**包含 `main.tex` 和 `.vscode` 的那一层文件夹**。不要只双击 `main.tex`，也不要打开它的上一层。
 
-4. **编译**：`Ctrl+S` 保存 → 自动编译（XeLaTeX → Biber → XeLaTeX × 2）
+4. **编译**：按 `Ctrl+S` 保存（macOS 为 `Cmd+S`）→ 自动编译（XeLaTeX → Biber → XeLaTeX × 2）
 
 > 本模板必须使用 **XeLaTeX** 编译（`uoathesis.cls` 依赖 `fontspec`）。pdfLaTeX 不受支持。
 >
-> `latexmk` 不是必需的；MiKTeX 的 `latexmk` 还需要单独安装 Perl。本模板默认使用 `xelatex -> biber -> xelatex x2`，不需要 Perl。
+> **本地编译不需要 `latexmk`，也不需要 Perl。** Overleaf 在服务器端用 `latexmk` 驱动，`.latexmkrc` 只给 Overleaf 用；本地使用 `xelatex -> biber -> xelatex x2`。
+> 示例章节使用 `mwe` 宏包提供的 `example-image-a/b`。MiKTeX 第一次编译时请允许自动安装宏包。
 
 ### 方式二：Overleaf（免费版编译大论文可能超时）
 
@@ -62,7 +70,7 @@ MiKTeX could not find the script engine 'perl' which is required to execute 'lat
 | macOS | **Times New Roman** 或 **TeX Gyre Termes** | MacTeX 已包含 TeX Gyre |
 | Linux | **TeX Gyre Termes** | 安装 `texlive-fonts-extra` |
 
-**切换字体**：编辑 `uoathesis.cls`，找到 `\setmainfont{Times New Roman}`，注释掉；再取消下一行 `\setmainfont{TeX Gyre Termes}` 的注释。
+**字体选择**：模板会优先使用 Times New Roman；没有则自动回退到 TeX Gyre Termes。如需强制指定，编辑 `uoathesis.cls` 里的 `\setmainfont`。
 
 ---
 
@@ -73,6 +81,7 @@ UoA_Thesis_Template/
 ├── main.tex                  ← 主文件：元数据 + 章节串联
 ├── uoathesis.cls             ← 格式类文件（字体/页边距/行距等）
 ├── .latexmkrc                ← Overleaf 编译配置
+├── .vscode/settings.json     ← VS Code 编译配置
 ├── frontmatter/              ← 摘要、致谢、术语表等
 ├── chapters/                 ← 各章节 .tex 文件
 ├── appendix/                 ← 附录
