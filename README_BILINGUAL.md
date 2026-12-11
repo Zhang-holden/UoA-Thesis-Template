@@ -148,7 +148,8 @@ UoA_Thesis_Template/
 ├── README.md                 ← 英文 README / English README
 ├── README_CN.md              ← 中文 README / Chinese README
 ├── README_BILINGUAL.md       ← 中英对照审查版 / Bilingual review copy
-└── USER_GUIDE.md             ← 详细使用手册（中文） / Detailed user guide (Chinese)
+├── USER_GUIDE.md             ← 英文使用手册 / English user guide
+└── USER_GUIDE_CN.md          ← 中文使用手册 / Chinese user guide
 ```
 
 **中文：** `chapters/examples.tex` 是功能演示章节，默认参与编译；正式写作时把 `main.tex` 里的 `\include{chapters/examples}` 注释掉。
@@ -161,11 +162,11 @@ UoA_Thesis_Template/
 
 **中文：**
 
-参见 [`USER_GUIDE.md`](USER_GUIDE.md)，涵盖封面填写、摘要、章节编写、引用与参考文献（APA）、图片/表格/横排宽表、伪代码算法、交叉引用、数学公式、列表、防止图表漂移、编译指南、格式自定义、常见问题等 18 个章节。README 覆盖完整编译流程；详细指南目前只有中文版。
+参见 [`USER_GUIDE_CN.md`](USER_GUIDE_CN.md)（中文）或 [`USER_GUIDE.md`](USER_GUIDE.md)（英文），涵盖封面填写、摘要、章节编写、引用与参考文献（APA）、图片/表格/横排宽表、伪代码算法、交叉引用、数学公式、列表、防止图表漂移、编译指南、格式自定义、常见问题等 18 个章节。README 覆盖完整编译流程；详细指南提供中英两个版本。
 
 **English:**
 
-See [`USER_GUIDE.md`](USER_GUIDE.md) for a detailed Chinese guide covering title-page metadata, the abstract, chapters, citations and APA references, figures, tables, landscape tables, pseudocode, cross-references, equations, lists, float placement, compilation, formatting, and troubleshooting. The README covers the complete build workflow. The detailed guide is currently available in Chinese only.
+See [`USER_GUIDE.md`](USER_GUIDE.md) for the detailed English guide, or [`USER_GUIDE_CN.md`](USER_GUIDE_CN.md) for the Chinese version. It covers title-page metadata, the abstract, chapters, citations and APA references, figures, tables, landscape tables, pseudocode, cross-references, equations, lists, float placement, compilation, formatting, and troubleshooting. The README covers the complete build workflow. The detailed guide is available in both English and Chinese.
 
 ---
 

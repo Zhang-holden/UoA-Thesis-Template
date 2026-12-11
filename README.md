@@ -89,7 +89,8 @@ UoA_Thesis_Template/
 ├── README.md                 ← English README (this file)
 ├── README_CN.md              ← Chinese README
 ├── README_BILINGUAL.md       ← Bilingual review copy
-└── USER_GUIDE.md             ← Detailed user guide (Chinese)
+├── USER_GUIDE.md             ← English user guide
+└── USER_GUIDE_CN.md          ← Chinese user guide
 ```
 
 > `chapters/examples.tex` is a feature-demo chapter and is included in the default build. Comment out `\include{chapters/examples}` in `main.tex` when you start writing the final thesis.
@@ -98,9 +99,9 @@ UoA_Thesis_Template/
 
 ## 📖 Detailed Documentation
 
-See [`USER_GUIDE.md`](USER_GUIDE.md) for a detailed Chinese guide covering title-page metadata, the abstract, chapters, citations and APA references, figures, tables, landscape tables, pseudocode, cross-references, equations, lists, float placement, compilation, formatting, and troubleshooting.
+See [`USER_GUIDE.md`](USER_GUIDE.md) for the detailed English guide, or [`USER_GUIDE_CN.md`](USER_GUIDE_CN.md) for the Chinese version. It covers title-page metadata, the abstract, chapters, citations and APA references, figures, tables, landscape tables, pseudocode, cross-references, equations, lists, float placement, compilation, formatting, and troubleshooting.
 
-The README covers the complete build workflow. The detailed guide is currently available in Chinese only.
+The README covers the complete build workflow. The detailed guide is available in both English and Chinese.
 
 ---
 

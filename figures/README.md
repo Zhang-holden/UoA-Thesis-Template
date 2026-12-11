@@ -1,4 +1,18 @@
-Put your images (PNG, JPG, PDF) in this folder.
+# Figures
 
-Usage in your .tex file:
-    \includegraphics[width=0.7\textwidth]{figures/your-image.png}
+[中文版](README_CN.md)
+
+Put figure files here (PNG, JPG, PDF, or SVG).
+
+In `main.tex` or a chapter file, include them with a path relative to the project root:
+
+```latex
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/your-figure.pdf}
+  \caption{Your caption.}
+  \label{fig:your-label}
+\end{figure}
+```
+
+Use `\ref{fig:your-label}` in the text.
