@@ -4,7 +4,7 @@
 >
 > English README: [README.md](README.md) · 中文 README：[README_CN.md](README_CN.md)
 
-> 基于 uoathesis.cls v1.0（2026/05/13）· main.tex v1.0.6
+> 基于 uoathesis.cls v1.0（2026/05/13）· main.tex v1.0.7
 
 ---
 
